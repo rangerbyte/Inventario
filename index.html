@@ -470,10 +470,10 @@
     <!-- ===== Inventario por parcelas de campo ===== -->
     <div id="panelCampo" class="oculto">
       <div class="arbCab"><b>📋 Inventario · parcelas de campo</b><button id="campoCerrar" aria-label="Cerrar">▾</button></div>
-      <div class="arbHint">Te sitúas en el <b>centro de una parcela circular de 12,5 m</b> de radio (491 m²) y la
+      <div class="arbHint">Eliges el <b>radio de la parcela circular</b> (8, 12,5 o 25 m), te sitúas en su <b>centro</b> y la
         geolocalizas: su círculo aparece en el mapa. Cuentas los pies por <b>especie</b> y <b>clase diamétrica</b> (20 a 60 cm),
         marcas los que se <b>cortarían</b> y la app calcula pies/ha, área basimétrica, Ø medio cuadrático y volumen, antes y
-        después de la corta.</div>
+        después de la corta. En las parcelas de <b>8 m</b> puedes contar además, por separado, las <b>plantas</b> vivas y las <b>marras</b>: la densidad total es la suma de las dos.</div>
       <h4>Datos del rodal</h4>
       <div class="cpDatos">
         <div><label class="campo" for="cpSup">Superficie (ha)</label><input type="text" id="cpSup" inputmode="decimal" placeholder="p. ej. 12,5" autocomplete="off"></div>
@@ -540,7 +540,7 @@
     <button id="btnCapa" aria-label="Cambiar capa del mapa"><span class="ic">🗺</span><span class="et" id="nomCapa">Topográfico</span></button>
     <button id="btnSigpacMapa" aria-label="Encender o apagar los recintos SIGPAC; con ellos encendidos, tocar el mapa abre la ficha del recinto" aria-pressed="false"><span class="ic">🌾</span><span class="et">SIGPAC</span></button>
     <button id="btnBuscar" aria-label="Buscar una parcela SIGPAC por término municipal, polígono y parcela"><span class="ic">🔎</span><span class="et">Buscar</span></button>
-    <button id="btnCampo" aria-label="Inventario por parcelas de campo de 12,5 metros: contar pies por especie y clase diamétrica, cubicar y marcar la corta"><span class="ic">📋</span><span class="et">Inventario</span></button>
+    <button id="btnCampo" aria-label="Inventario por parcelas de campo de 8, 12,5 o 25 metros: contar pies por especie y clase diamétrica, cubicar y marcar la corta"><span class="ic">📋</span><span class="et">Inventario</span></button>
     <button id="btnRadar" aria-label="Encender o apagar el radar de distancias"><span class="ic">📡</span><span class="et">Radar</span></button>
     <button id="btnArb" aria-label="Estudio del arbolado"><span class="ic">🌳</span><span class="et">Estudio</span></button>
     <button id="btnMiPos" aria-label="Centrar en mi posición"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="#1976d2" stroke="none"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg></span><span class="et">Mi posición</span></button>
@@ -2819,7 +2819,7 @@ async function generaPdf(){
         (xd.sdi!=null?' · índice de densidad de Reineke: '+num(xd.sdi,0):'')+'.'+
         (xd.GcTot?' A cortar: '+num(xd.GcTot/xd.ha,2)+' m²/ha, el '+num(100*xd.GcTot/xd.Gtot,1)+' % del área basimétrica; queda '+
           num((xd.Gtot-xd.GcTot)/xd.ha,2)+' m²/ha.':''),{negrita:true,tam:9.3});
-      parrafo('El área basimétrica se calcula con la marca de clase de cada pie (sección a 1,30 m, π/4 · d²).',{tam:8.3,color:[110,118,112]});
+      parrafo('El área basimétrica se calcula con la marca de clase de cada pie (sección a 1,30 m, pi/4 · d²).',{tam:8.3,color:[110,118,112]});
       if(xd.esp.some(o=>o.s<ESPECIES.length)){
         titulo('Pies por especie y clase diamétrica',50);
         const dcha={}; for(let j=1;j<=CLASES.length+4;j++) dcha[j]={halign:'right'};
@@ -2976,14 +2976,19 @@ function pintaBtnPantalla(){
 })();
 
 /* ============================================================
-   INVENTARIO POR PARCELAS DE CAMPO · parcelas de 12,5 m
+   INVENTARIO POR PARCELAS DE CAMPO · parcelas de 8, 12,5 o 25 m
    ------------------------------------------------------------
-   Uno se pone en el centro de una parcela circular de 12,5 m de radio (490,9 m²), la
+   Uno elige el radio de la parcela circular —8 m (201,1 m²), 12,5 m (490,9 m²) o 25 m
+   (1963,5 m²); cada parcela guarda el suyo y se pueden mezclar—, se pone en su centro, la
    geolocaliza —su círculo aparece en el mapa— y cuenta los pies por especie (pino, encina,
    roble, fresno, chopo) y clase diamétrica de 5 cm (CD 20 a CD 60). Luego, de los pies
    contados, marca los que se cortarían.
+   En las de 8 m se cuentan también, por separado, las plantas vivas y las marras de la
+   plantación (aparte de los pies por clase diamétrica). Densidad total = plantas + marras;
+   % de marras = marras ÷ (plantas + marras). Por ha se dividen por la superficie de las
+   parcelas de 8 m, sin factor de FCC: las de otro radio no entran, ahí no se han contado.
    Cada pie medido representa 10 000 ÷ superficie muestreada pies/ha (20,37 con una
-   parcela), por el factor FCC del rodal ÷ FCC de las parcelas si se da la FCC.
+   parcela de 12,5 m), por el factor FCC del rodal ÷ FCC de las parcelas si se da la FCC.
      Área basimétrica: π/4 · d² con la marca de clase (20, 25 … 60 cm).
      Ø medio cuadrático: √(Σ n·d² ÷ Σ n).
      Volumen con corteza: tarifa de una entrada por especie, V = a · dᵇ (d en cm, V en m³).
@@ -2995,7 +3000,8 @@ function pintaBtnPantalla(){
    8/18 m y clases de 10 cm) no se puede pasar a estas clases: se aparta en
    estado.campoAnterior.
    ============================================================ */
-const CP_R=12.5;
+const CP_RADIOS=[8,12.5,25], CP_R=12.5, CP_R_MARRAS=8;     // m; CP_R, el de partida
+const radTxt=r=>num(r,r%1?1:0)+' m';
 const CP_ESP=[
   {nom:'Pino',   ini:'Pi', col:'#7cb342', a:8.8e-5,  b:2.55},
   {nom:'Encina', ini:'En', col:'#1b5e20', a:6.7e-5,  b:2.42},
@@ -3023,9 +3029,20 @@ function campo(){
   if(!estado.campo) estado.campo={v:2, sup:'', fcc:'', fccP:'100', esp:0, cortar:false, parcelas:[], act:null, tar:{}};
   const c=estado.campo;
   if(!c.tar) c.tar={};
-  if(!c.act) c.act={n:matriz(), c:matriz(), lat:null, lon:null, prec:null, hora:null, edita:null};
+  if(!CP_RADIOS.includes(c.radio)) c.radio=CP_R;
+  if(!c.act) c.act={radio:c.radio, plantas:0, marras:0, n:matriz(), c:matriz(), lat:null, lon:null, prec:null, hora:null, edita:null};
+  c.parcelas.forEach(p=>{ if(p.marras!=null && p.plantas==null) p.plantas=0; });
+  if(!c.act.radio) c.act.radio=CP_R;                          // empezada antes de poder elegir radio
+  if(!c.act.marras) c.act.marras=0;
+  if(!c.act.plantas) c.act.plantas=0;
   return c;
 }
+/* Lo contado en una parcela, para avisar antes de perderlo: «12 pies, 20 plantas y 3 marras» («» si nada) */
+const marrasTxt=n=>n+' marra'+(n===1?'':'s');
+const plantasTxt=n=>n+' planta'+(n===1?'':'s');
+const contado=a=>[totM(a.n)?totM(a.n)+' pies':'', a.plantas?plantasTxt(a.plantas):'', a.marras?marrasTxt(a.marras):''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' y $1');
+/* % de marras sobre el total plantado (plantas + marras) */
+const pctMarras=(pl,ma)=>pl+ma ? num(100*ma/(pl+ma),1)+' %' : '—';
 function cpMsg(html){ $('cpMsg').innerHTML=html; }
 
 /* ---- Cubicación ---- */
@@ -3044,18 +3061,26 @@ function valoresM(m){
 
 /* ---- La parcela en curso ---- */
 const posTxt=a=>a.lat!=null
-  ? '📍 Centro: '+num(a.lat,6)+', '+num(a.lon,6)+(a.prec!=null?' <b>(±'+Math.round(a.prec)+' m)</b>':'')+' · círculo de 12,5 m en el mapa'
-  : 'Ponte en el centro de la parcela y pulsa «Geolocalizar»: aparece su círculo de 12,5 m en el mapa.';
+  ? '📍 Centro: '+num(a.lat,6)+', '+num(a.lon,6)+(a.prec!=null?' <b>(±'+Math.round(a.prec)+' m)</b>':'')+' · círculo de '+radTxt(a.radio)+' en el mapa'
+  : 'Ponte en el centro de la parcela y pulsa «Geolocalizar»: aparece su círculo de '+radTxt(a.radio)+' en el mapa.';
 function pintaCampoAct(){
   const c=campo(), a=c.act, s=c.esp, nP=a.edita!=null ? a.edita+1 : c.parcelas.length+1;
-  const sup=areaCirc(CP_R), k=1e4/sup, NC=totM(a.c);
+  const conM=a.radio===CP_R_MARRAS, sup=areaCirc(a.radio), k=1e4/sup, NC=totM(a.c);
   const vA=valoresM(a.n), vD=valoresM(restaM(a.n,a.c));
-  let h='<div class="cpTit"><span>Parcela '+nP+(a.edita!=null?' · corrigiendo':'')+'</span><small>⭕ 12,5 m · '+num(sup,0)+' m² · '+vA.N+' pies'+(NC?' · 🪓 '+NC:'')+'</small></div>'+
+  let h='<div class="cpTit"><span>Parcela '+nP+(a.edita!=null?' · corrigiendo':'')+'</span><small>⭕ '+radTxt(a.radio)+' · '+num(sup,0)+' m² · '+vA.N+' pies'+(NC?' · 🪓 '+NC:'')+(conM?' · '+plantasTxt(a.plantas)+' · '+marrasTxt(a.marras):'')+'</small></div>'+
+    '<div class="cpChips" role="group" aria-label="Radio de la parcela">'+CP_RADIOS.map(x=>'<button data-rad="'+x+'" aria-pressed="'+(x===a.radio)+'"'+
+      (x===a.radio?' class="sel"':'')+'>⭕ '+radTxt(x)+'</button>').join('')+'</div>'+
     '<div class="arbFila"><button class="arbBt'+(a.lat==null&&!cpGeo?' pri':'')+'" id="cpPos">'+
       (cpGeo ? '⏳ Buscando'+(a.prec!=null?' · ±'+Math.round(a.prec)+' m':'')+' · toca para fijar'
         : a.lat==null ? '📍 Geolocalizar el centro' : '📍 Volver a geolocalizar')+'</button>'+
       (a.lat!=null?'<button class="arbBt" id="cpVer" style="flex:0 0 auto">🎯 Ver</button>':'')+'</div>'+
     '<div class="arbHint">'+posTxt(a)+'</div>'+
+    (conM ? [['plantas','Plantas','una planta'],['marras','Marras','una marra']].map(([q,t,una])=>
+        '<div class="cpFila"><div class="cpCl">'+t+'<small>'+num(a[q]*k,0)+' '+q+'/ha</small></div>'+
+        '<button data-rep="'+q+'" data-paso="-1" aria-label="Quitar '+una+'">−</button><span class="cpN">'+a[q]+'</span>'+
+        '<button class="mas" data-rep="'+q+'" data-paso="1" aria-label="Añadir '+una+'">+</button></div>').join('')+
+      '<div class="arbHint">Total de la parcela: <b>'+(a.plantas+a.marras)+'</b> (plantas + marras) · densidad total <b>'+num((a.plantas+a.marras)*k,0)+
+        '/ha</b> · marras <b>'+pctMarras(a.plantas,a.marras)+'</b></div>' : '')+
     '<div class="cpChips">'+CP_ESP.map((e,j)=>'<button data-e="'+j+'" style="--c:'+e.col+'"'+(s===j?' class="sel"':'')+'>'+e.nom+'</button>').join('')+'</div>'+
     '<div class="cpChips"><button data-m="0"'+(!c.cortar?' class="sel"':'')+'>🌳 Contar pies</button>'+
       '<button data-m="1"'+(c.cortar?' class="sel" style="background:var(--rojo);border-color:var(--rojo)"':'')+'>🪓 Marcar para cortar</button></div>'+
@@ -3072,15 +3097,20 @@ function pintaCampoAct(){
         (c.cortar?' style="background:var(--rojo);border-color:var(--rojo);font-size:20px"':'')+'>'+(c.cortar?'🪓':'+')+'</button></div>';
   });
   const par=(t,ant,des,d)=>'<div><small>'+t+'</small><span>'+num(ant,d)+(NC?' → '+num(des,d):'')+'</span></div>';
+  const par2=(t,v)=>'<div><small>'+t+'</small><span>'+v+'</span></div>';
   h+='<div class="arbRes cpMini">'+
       par('Pies/ha',vA.N*k,vD.N*k,0)+par('AB (m²/ha)',vA.G*k,vD.G*k,1)+
       par('Volumen (m³/ha)',vA.V*k,vD.V*k,1)+
       '<div><small>Ø m. cuadrático (cm)</small><span>'+(vA.dg?num(vA.dg,1):'—')+(NC?' → '+(vD.dg?num(vD.dg,1):'—'):'')+'</span></div>'+
+      (conM?par2('Plantas/ha',num(a.plantas*k,0))+par2('Marras/ha',num(a.marras*k,0))+
+        par2('Densidad total (/ha)',num((a.plantas+a.marras)*k,0))+par2('% de marras',pctMarras(a.plantas,a.marras)):'')+
     '</div>'+
     '<div class="arbHint">'+(NC?'Esta parcela, <b>antes → después</b> de la corta.':'Valores de esta parcela.')+'</div>'+
     '<div class="arbFila"><button class="arbBt pri" id="cpGuardar">✔ Guardar parcela</button>'+
     '<button class="arbBt" id="cpVaciar">'+(a.edita!=null?'✖ Cancelar':'✖ Vaciar')+'</button></div>';
   const caja=$('cpAct'); caja.innerHTML=h;
+  caja.querySelectorAll('[data-rad]').forEach(b=>b.onclick=()=>ponRadioCampo(+b.dataset.rad));
+  caja.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>cuentaPlantacion(b.dataset.rep, +b.dataset.paso));
   caja.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{ c.esp=+b.dataset.e; guarda(); pintaCampoAct(); });
   caja.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ c.cortar=b.dataset.m==='1'; guarda(); pintaCampoAct(); });
   caja.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>cuentaPie(+b.dataset.i, +b.dataset.d));
@@ -3088,9 +3118,32 @@ function pintaCampoAct(){
   if($('cpVer')) $('cpVer').onclick=()=>pintaParcelaAct(true);
   $('cpGuardar').onclick=guardaParcelaCampo;
   $('cpVaciar').onclick=()=>{
-    if(a.edita==null && totM(a.n) && !confirm('¿Vaciar la parcela en curso? Se pierden sus '+totM(a.n)+' pies.')) return;
+    if(a.edita==null && contado(a) && !confirm('¿Vaciar la parcela en curso? Se pierde lo contado: '+contado(a)+'.')) return;
     paraGeoCampo(); c.act=null; guarda(); pintaCampo(); cpMsg(a.edita!=null?'Corrección cancelada.':'Parcela vaciada.');
   };
+}
+/* Radio de la parcela en curso; las siguientes empiezan con el último elegido. Las plantas y las
+   marras solo valen en la de 8 m: al pasar a otro radio se quitan, avisando. */
+function ponRadioCampo(x){
+  const c=campo(), a=c.act;
+  if(x===a.radio) return;
+  const rep=contado({n:[], plantas:a.plantas, marras:a.marras});
+  if(x!==CP_R_MARRAS && rep && !confirm('Las plantas y las marras solo se cuentan en parcelas de '+radTxt(CP_R_MARRAS)+'. ¿Pasar a '+radTxt(x)+' y perder '+rep+'?')) return;
+  if(x!==CP_R_MARRAS) a.plantas=a.marras=0;
+  a.radio=x; if(a.edita==null) c.radio=x;
+  guarda(); pintaCampoAct(); pintaParcelaAct(false);
+  cpMsg('Parcela de '+radTxt(x)+' de radio ('+num(areaCirc(x),0)+' m²).'+(contado(a)?' Lo ya contado se mantiene: comprueba que cae dentro del nuevo círculo.':''));
+}
+/* Plantas vivas y marras de la parcela de 8 m: q es 'plantas' o 'marras' */
+function cuentaPlantacion(q, d){
+  const a=campo().act;
+  if(d<0 && !a[q]){ cpMsg('<span class="tag err">nada que quitar</span> No hay '+q+' contadas en esta parcela.'); return; }
+  a[q]+=d;
+  if(d>0){
+    if(!a.hora) a.hora=new Date().toISOString();
+    if(a.lat==null && !cpGeo) geolocalizaCampo(false);
+  }
+  guarda(); pintaCampoAct();
 }
 /* Contar: «+» suma un pie de la especie elegida y «−» lo quita.
    Marcar para cortar: «🪓» marca uno de los pies ya contados de esa especie y clase, «−» lo desmarca. */
@@ -3147,27 +3200,28 @@ function paraGeoCampo(){
   navigator.geolocation.clearWatch(cpGeo.id); clearTimeout(cpGeo.t); cpGeo=null;
   if(!$('panelCampo').classList.contains('oculto')) pintaCampoAct();
 }
-/* El círculo de 12,5 m de la parcela en curso, en el mapa (azul discontinuo) */
+/* El círculo de la parcela en curso, en el mapa (azul discontinuo) */
 function pintaParcelaAct(centra){
   if(!mapa) return;
   if(!cpActCapa) cpActCapa=L.layerGroup().addTo(mapa);
   cpActCapa.clearLayers();
   const a=campo().act;
   if(a.lat==null) return;
-  L.circle([a.lat,a.lon],{radius:CP_R, color:'#00b0ff', weight:3, dashArray:'8 5', fillColor:'#00b0ff', fillOpacity:.1, interactive:false}).addTo(cpActCapa);
+  L.circle([a.lat,a.lon],{radius:a.radio, color:'#00b0ff', weight:3, dashArray:'8 5', fillColor:'#00b0ff', fillOpacity:.1, interactive:false}).addTo(cpActCapa);
   L.circleMarker([a.lat,a.lon],{radius:5, color:'#fff', weight:2, fillColor:'#00b0ff', fillOpacity:1, interactive:false}).addTo(cpActCapa);
   if(centra) mapa.setView([a.lat,a.lon], Math.max(mapa.getZoom(),19));
 }
 function guardaParcelaCampo(){
   const c=campo(), a=c.act;
-  if(!totM(a.n) && !confirm('La parcela no tiene pies. ¿Guardarla igualmente? Cuenta como una parcela sin arbolado (0 pies/ha).')) return;
+  if(!contado(a) && !confirm('La parcela no tiene pies. ¿Guardarla igualmente? Cuenta como una parcela sin arbolado (0 pies/ha).')) return;
   if(a.lat==null && !confirm('La parcela no está geolocalizada. ¿Guardarla sin posición?')) return;
   paraGeoCampo();
-  const p={radio:CP_R, n:a.n, c:a.c, lat:a.lat, lon:a.lon, prec:a.prec, hora:a.hora||new Date().toISOString()};
+  const p={radio:a.radio, n:a.n, c:a.c, lat:a.lat, lon:a.lon, prec:a.prec, hora:a.hora||new Date().toISOString()};
+  if(a.radio===CP_R_MARRAS){ p.plantas=a.plantas; p.marras=a.marras; }
   const k=a.edita!=null ? a.edita : c.parcelas.length;
   if(a.edita!=null) c.parcelas[a.edita]=p; else c.parcelas.push(p);
   c.act=null; guarda(); pintaCampo(); pintaCampoMapa();
-  cpMsg('<span class="tag">guardada</span> Parcela '+(k+1)+': '+totM(p.n)+' pies'+(totM(p.c)?', '+totM(p.c)+' a cortar':'')+'. Ve a la siguiente.');
+  cpMsg('<span class="tag">guardada</span> Parcela '+(k+1)+': '+totM(p.n)+' pies'+(totM(p.c)?', '+totM(p.c)+' a cortar':'')+(p.marras!=null?', '+plantasTxt(p.plantas)+' y '+marrasTxt(p.marras)+' ('+num((p.plantas+p.marras)*1e4/areaCirc(p.radio),0)+'/ha en total)':'')+'. Ve a la siguiente.');
 }
 
 /* ---- Cálculo de todas las parcelas guardadas ---- */
@@ -3188,12 +3242,22 @@ function calcCampo(){
   r.corta=r.co.N>0;
   r.esp=CP_ESP.map((e,s)=>({s, nom:e.nom, col:e.col, an:lado(soloEsp(mN,s)), co:lado(soloEsp(mC,s)), de:lado(soloEsp(mQ,s))}))
     .filter(o=>o.an.N>0);
-  /* Error de muestreo de pies/ha, AB/ha y volumen/ha (t de Student, 95 %) */
+  /* Error de muestreo (t de Student, 95 %) del cociente Σy ÷ Σsuperficie, que admite parcelas
+     de distinto radio; con todas iguales es el error de la media de siempre */
+  const est=(ys,as)=>{ const n=ys.length, sA=as.reduce((x,y)=>x+y,0), R=ys.reduce((x,y)=>x+y,0)/sA;
+    const sd=Math.sqrt(ys.reduce((x,y,i)=>x+(y-R*as[i])**2,0)/(n-1))/(sA/n);
+    return {err:R?100*(T95[n-2]||1.96)*sd/Math.sqrt(n)/R:0}; };
   if(P.length>=2){
-    const est=vals=>{ const n=vals.length, m=vals.reduce((x,y)=>x+y,0)/n, sd=Math.sqrt(vals.reduce((x,v)=>x+(v-m)**2,0)/(n-1));
-      return {m, sd, cv:m?100*sd/m:0, err:m?100*(T95[n-2]||1.96)*sd/Math.sqrt(n)/m:0}; };
-    const fr=f!=null?f:1, vp=P.map(p=>{ const v=valoresM(p.n), kk=1e4/areaCirc(p.radio)*fr; return [v.N*kk, v.G*kk, v.V*kk]; });
-    r.eN=est(vp.map(x=>x[0])); r.eG=est(vp.map(x=>x[1])); r.eV=est(vp.map(x=>x[2]));
+    const vp=P.map(p=>valoresM(p.n)), as=P.map(p=>areaCirc(p.radio));
+    r.eN=est(vp.map(v=>v.N),as); r.eG=est(vp.map(v=>v.G),as); r.eV=est(vp.map(v=>v.V),as);
+  }
+  /* Plantas y marras: solo de las parcelas de 8 m, que es donde se cuentan */
+  const PM=P.filter(p=>p.marras!=null);
+  if(PM.length){
+    const as=PM.map(p=>areaCirc(p.radio)), AM=as.reduce((x,y)=>x+y,0), km=1e4/AM;
+    const pl=PM.reduce((x,p)=>x+p.plantas,0), ma=PM.reduce((x,p)=>x+p.marras,0), err=ys=>PM.length>=2 ? est(ys,as).err : null;
+    r.mar={n:PM.length, A:AM, pl, ma, tot:pl+ma, plHa:pl*km, maHa:ma*km, totHa:(pl+ma)*km,
+      errMa:ma?err(PM.map(p=>p.marras)):null, errTot:pl+ma?err(PM.map(p=>p.plantas+p.marras)):null};
   }
   return r;
 }
@@ -3220,6 +3284,13 @@ function pintaCampoRes(){
   if(C) h+='<p class="arbHint"><b style="color:var(--rojo)">Corta: '+num(100*r.co.Nha/r.an.Nha,1)+' % de los pies, '+
     num(r.an.Gha?100*r.co.Gha/r.an.Gha:0,1)+' % del área basimétrica y '+num(r.an.Vha?100*r.co.Vha/r.an.Vha:0,1)+' % del volumen.</b></p>';
   if(S==null) h+='<p class="arbHint">Escribe la <b>superficie del rodal</b> para tener también los pies, el AB y el volumen totales.</p>';
+  if(r.mar){
+    const m=r.mar, fm=(t,n,ha,tot)=>'<tr'+(tot?' class="tot"':'')+'><td>'+t+'</td><td>'+num(n,0)+'</td><td>'+num(ha,0)+'</td>'+(S!=null?'<td>'+num(ha*S,0)+'</td>':'')+'</tr>';
+    h+='<h4>Plantas y marras</h4><div class="cpTabla"><table class="res"><tr><th></th><th>Contadas</th><th>Por ha</th>'+(S!=null?'<th>En el rodal</th>':'')+'</tr>'+
+      fm('Plantas',m.pl,m.plHa)+fm('Marras',m.ma,m.maHa)+fm('Densidad total',m.tot,m.totHa,true)+'</table></div>'+
+      '<p class="arbHint"><b>Marras: '+pctMarras(m.pl,m.ma)+'</b> del total (plantas + marras). De '+m.n+' parcela'+(m.n===1?'':'s')+' de '+radTxt(CP_R_MARRAS)+' ('+num(m.A,0)+' m²), sin factor de FCC.'+
+      (m.errTot!=null?' Error de muestreo (95 %): densidad total ±'+num(m.errTot,1)+' %'+(m.errMa!=null?' · marras ±'+num(m.errMa,1)+' %':'')+'.':'')+'</p>';
+  }
   /* Por clase diamétrica */
   h+='<h4>Por clase diamétrica</h4><div class="cpTabla"><table class="res"><tr><th>CD</th><th>Medidos</th><th>Pies/ha</th><th>AB m²/ha</th><th>Vol. m³/ha</th>'+
     (C?'<th>🪓 Pies/ha</th><th>Quedan pies/ha</th>':'')+'</tr>'+
@@ -3244,16 +3315,16 @@ function pintaCampoLista(){
   const c=campo();
   $('cpLista').innerHTML=c.parcelas.length ? c.parcelas.map((p,k)=>{
       const v=valoresM(p.n), NC=totM(p.c), kk=1e4/areaCirc(p.radio);
-      return '<div class="offMapa'+(c.act.edita===k?' on':'')+'"><div><b>Parcela '+(k+1)+(p.lat==null?' · sin posición':'')+'</b><small>'+v.N+' pies'+(NC?' (🪓 '+NC+')':'')+
-        ' · '+num(v.N*kk,0)+' pies/ha · '+num(v.G*kk,1)+' m²/ha · '+num(v.V*kk,0)+' m³/ha</small></div>'+
+      return '<div class="offMapa'+(c.act.edita===k?' on':'')+'"><div><b>Parcela '+(k+1)+(p.lat==null?' · sin posición':'')+'</b><small>⭕ '+radTxt(p.radio)+' · '+v.N+' pies'+(NC?' (🪓 '+NC+')':'')+
+        ' · '+num(v.N*kk,0)+' pies/ha · '+num(v.G*kk,1)+' m²/ha · '+num(v.V*kk,0)+' m³/ha'+(p.marras!=null?' · '+plantasTxt(p.plantas)+' + '+marrasTxt(p.marras)+' = '+num((p.plantas+p.marras)*kk,0)+'/ha ('+pctMarras(p.plantas,p.marras)+' marras)':'')+'</small></div>'+
         '<button class="arbBt" data-ed="'+k+'" aria-label="Corregir la parcela">✏️</button>'+
         '<button class="arbBt" data-bo="'+k+'" aria-label="Borrar la parcela">🗑</button></div>';
     }).join('') : '<div class="arbHint gris">Aún no hay parcelas guardadas.</div>';
   $('cpLista').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{
     const k=+b.dataset.ed, p=c.parcelas[k];
-    if(c.act.edita==null && totM(c.act.n) && !confirm('La parcela en curso tiene '+totM(c.act.n)+' pies sin guardar y se perderán. ¿Corregir la parcela '+(k+1)+'?')) return;
+    if(c.act.edita==null && contado(c.act) && !confirm('La parcela en curso tiene '+contado(c.act)+' sin guardar y se perderán. ¿Corregir la parcela '+(k+1)+'?')) return;
     paraGeoCampo();
-    c.act={n:p.n.map(f=>f.slice()), c:p.c.map(f=>f.slice()), lat:p.lat, lon:p.lon, prec:p.prec, hora:p.hora, edita:k};
+    c.act={radio:p.radio, plantas:p.plantas||0, marras:p.marras||0, n:p.n.map(f=>f.slice()), c:p.c.map(f=>f.slice()), lat:p.lat, lon:p.lon, prec:p.prec, hora:p.hora, edita:k};
     guarda(); pintaCampo(); $('cpAct').scrollIntoView({block:'start', behavior:'smooth'});
     cpMsg('Corrigiendo la parcela '+(k+1)+': cambia lo que haga falta y pulsa «Guardar parcela».');
   });
@@ -3326,7 +3397,7 @@ $('cpDelEstudio').onclick=()=>{
 };
 $('cpBorrar').onclick=()=>{
   const c=campo();
-  if(!c.parcelas.length && !totM(c.act.n)){ cpMsg('No hay nada que borrar.'); return; }
+  if(!c.parcelas.length && !contado(c.act)){ cpMsg('No hay nada que borrar.'); return; }
   if(!confirm('¿Borrar todo el inventario de campo ('+c.parcelas.length+' parcelas)? Los datos del rodal y las tarifas se mantienen. No se puede deshacer.')) return;
   paraGeoCampo(); c.parcelas=[]; c.act=null; guarda(); pintaCampo(); pintaCampoMapa(); cpMsg('Inventario de campo borrado.');
 };
@@ -3348,9 +3419,14 @@ async function entregaCampo(blob, nombre){
 const nombreCampo=ext=>'Inventario_parcelas_'+(String(estado.monte||'').normalize('NFD').replace(/[̀-ͯ]/g,'')
   .replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'campo')+'_'+new Date().toISOString().slice(0,10)+'.'+ext;
 $('cpCsv').onclick=()=>{
-  const c=campo(), filas=[['parcela','radio_m','superficie_m2','latitud','longitud','precision_m','fecha','especie','cd_cm','pies','a_cortar','ab_m2','volumen_m3']];
-  c.parcelas.forEach((p,k)=>p.n.forEach((f,s)=>f.forEach((v,i)=>{ if(v) filas.push([k+1,p.radio,areaCirc(p.radio).toFixed(2),p.lat??'',p.lon??'',
-    p.prec!=null?Math.round(p.prec):'',(p.hora||'').slice(0,10), CP_ESP[s].nom, CP_CD[i], v, p.c[s][i], (v*G_CD[i]).toFixed(4), (v*volPie(s,i)).toFixed(3)]); })));
+  const c=campo(), filas=[['parcela','radio_m','superficie_m2','latitud','longitud','precision_m','fecha','especie','cd_cm','pies','a_cortar','ab_m2','volumen_m3','plantas','marras','plantas_ha','marras_ha','densidad_total_ha','marras_pct']];
+  /* Las plantas y marras van en una fila propia por parcela de 8 m, para que las columnas se puedan sumar */
+  c.parcelas.forEach((p,k)=>{
+    const sup=areaCirc(p.radio), ini=[k+1,p.radio,sup.toFixed(2),p.lat??'',p.lon??'',p.prec!=null?Math.round(p.prec):'',(p.hora||'').slice(0,10)];
+    p.n.forEach((f,s)=>f.forEach((v,i)=>{ if(v) filas.push([...ini, CP_ESP[s].nom, CP_CD[i], v, p.c[s][i], (v*G_CD[i]).toFixed(4), (v*volPie(s,i)).toFixed(3),'','','','','','']); }));
+    if(p.marras!=null) { const T=p.plantas+p.marras, ha=n=>(n*1e4/sup).toFixed(1);
+      filas.push([...ini,'Plantación','','','','','',p.plantas,p.marras,ha(p.plantas),ha(p.marras),ha(T),T?(100*p.marras/T).toFixed(1):'']); }
+  });
   const txt=filas.map(f=>f.map(v=>String(v).replace('.',',')).join(';')).join('\r\n');
   entregaCampo(new Blob(['﻿'+txt],{type:'text/csv'}), nombreCampo('csv'));
 };
@@ -3360,6 +3436,7 @@ $('cpPdf').onclick=async()=>{
   try{
     try{ await cargaJsPdf(); }
     catch(err){ cpMsg('<span class="tag err">sin conexión</span> Para crear el PDF la primera vez hace falta red (se descarga el generador).'); return; }
+    /* La fuente del PDF no tiene π, √ ni Σ: con uno de ellos se estropea la línea entera */
     const {jsPDF}=window.jspdf, doc=new jsPDF({unit:'mm', format:'a4'});
     const M=15, AN=210-2*M, VERDE=[31,107,59], ROJO=[160,40,30], C=r.corta, S=r.sup;
     const hoy=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
@@ -3387,7 +3464,7 @@ $('cpPdf').onclick=async()=>{
     tabla({body:[
       ['Superficie del rodal', S!=null?num(S,4)+' ha':'sin dato'],
       ['FCC del rodal', r.fcc!=null?num(r.fcc,1)+' %':'sin dato'+(r.f==null?' (pies/ha de las parcelas tal cual)':'')],
-      ['Parcelas medidas', r.P.length+' circulares de 12,5 m de radio · '+num(r.A,0)+' m² muestreados'],
+      ['Parcelas medidas', CP_RADIOS.map(x=>[x,r.P.filter(p=>p.radio===x).length]).filter(o=>o[1]).map(o=>o[1]+' de '+radTxt(o[0])).join(', ')+' de radio (circulares) · '+num(r.A,0)+' m² muestreados'],
       ['Pies medidos', num(r.an.N,0)+(C?' · '+num(r.co.N,0)+' marcados para cortar':'')],
       ['Factor de expansión', num(r.k,2)+' pies/ha por pie medido'+(r.f!=null?' (FCC '+num(r.f,3)+')':'')]],
       columnStyles:{0:{fontStyle:'bold', cellWidth:58, fillColor:[246,248,246]}}});
@@ -3404,6 +3481,19 @@ $('cpPdf').onclick=async()=>{
     if(r.eN) parrafo('Error de muestreo (95 %, t de Student con '+(r.P.length-1)+' g.l.): pies/ha ±'+num(r.eN.err,1)+' %; área basimétrica ±'+
       num(r.eG.err,1)+' %; volumen ±'+num(r.eV.err,1)+' %.',{tam:9});
 
+    if(r.mar){
+      const m=r.mar, ent=(t,n,ha)=>[t,num(n,0),num(ha,0)].concat(S!=null?[num(ha*S,0)]:[]);
+      titulo('Plantas y marras',45);
+      tabla({head:[['','Contadas','Por ha'].concat(S!=null?['En el rodal']:[])], body:[ent('Plantas',m.pl,m.plHa),ent('Marras',m.ma,m.maHa)],
+        foot:[ent('Densidad total (plantas + marras)',m.tot,m.totHa).map((v,j)=>j?der(v):v)], columnStyles:Object.assign({0:{fontStyle:'bold'}},dcha(4))});
+      parrafo('Marras: '+pctMarras(m.pl,m.ma)+' del total (plantas + marras). De '+m.n+' parcela'+(m.n===1?'':'s')+' de '+radTxt(CP_R_MARRAS)+' ('+num(m.A,0)+' m²), sin factor de FCC.'+
+        (m.errTot!=null?' Error de muestreo (95 %): densidad total ±'+num(m.errTot,1)+' %'+(m.errMa!=null?'; marras ±'+num(m.errMa,1)+' %':'')+'.':''),{tam:9});
+      tabla({head:[['Parcela','Plantas','Marras','Total','Plantas/ha','Marras/ha','Densidad total/ha','% marras']],
+        body:r.P.map((p,k)=>[p,k]).filter(o=>o[0].marras!=null).map(([p,k])=>{ const kk=1e4/areaCirc(p.radio), T=p.plantas+p.marras;
+          return [String(k+1),String(p.plantas),String(p.marras),String(T),num(p.plantas*kk,0),num(p.marras*kk,0),num(T*kk,0),pctMarras(p.plantas,p.marras)]; }),
+        columnStyles:dcha(8)});
+    }
+
     titulo('Por clase diamétrica',60);
     const cls=CP_CL.map((cl,i)=>i).filter(i=>r.an.n[i]);
     tabla({head:[['CD (cm)','Medidos','Pies/ha','AB (m²/ha)','Vol. (m³/ha)'].concat(C?['Cortar pies/ha','Quedan pies/ha','Vol. cortado (m³/ha)']:[])],
@@ -3418,17 +3508,17 @@ $('cpPdf').onclick=async()=>{
         .concat(C?[num(o.de.Nha,1),num(o.de.Gha,2),num(o.de.Vha,1),n0(o.de.dg,1)]:[])), columnStyles:dcha(9)});
 
     titulo('Parcelas',30);
-    tabla({head:[['Nº','Posición','Pies','A cortar','Pies/ha','AB (m²/ha)','Vol. (m³/ha)']],
+    tabla({head:[['Nº','Radio (m)','Posición','Pies','A cortar','Pies/ha','AB (m²/ha)','Vol. (m³/ha)']],
       body:r.P.map((p,k)=>{ const v=valoresM(p.n), kk=1e4/areaCirc(p.radio);
-        return [String(k+1),p.lat!=null?num(p.lat,6)+', '+num(p.lon,6)+(p.prec!=null?' (±'+Math.round(p.prec)+' m)':''):'—',String(v.N),String(totM(p.c)),
+        return [String(k+1),num(p.radio,p.radio%1?1:0),p.lat!=null?num(p.lat,6)+', '+num(p.lon,6)+(p.prec!=null?' (±'+Math.round(p.prec)+' m)':''):'—',String(v.N),String(totM(p.c)),
           num(v.N*kk,0),num(v.G*kk,2),num(v.V*kk,1)]; }),
-      columnStyles:{2:{halign:'right'},3:{halign:'right'},4:{halign:'right'},5:{halign:'right'},6:{halign:'right'}}});
+      columnStyles:Object.assign(dcha(8),{2:{halign:'left'}})});
 
     titulo('Tarifas de cubicación',30);
     tabla({head:[['Especie','a','b','V (m³) a 20 cm','a 30 cm','a 40 cm','a 50 cm','a 60 cm']],
       body:CP_ESP.map((e,s)=>{ const t=tarifa(s); return [e.nom, String(t.a), String(t.b)].concat([0,2,4,6,8].map(i=>num(volPie(s,i),3))); }),
       columnStyles:dcha(8)});
-    parrafo('Volumen con corteza por pie: V = a · d^b (d en cm). Área basimétrica con la marca de clase (π/4 · d²). Ø medio cuadrático = √(Σ n·d² ÷ Σ n). '+
+    parrafo('Volumen con corteza por pie: V = a · d^b (d en cm). Área basimétrica con la marca de clase (pi/4 · d²). Ø medio cuadrático = raíz cuadrada de (suma de n·d² ÷ suma de n). '+
       'Pies/ha = pies medidos ÷ superficie de las parcelas'+(r.f!=null?' × FCC del rodal ÷ FCC dentro de las parcelas':'')+'. Pies/ha, AB y volumen por parcela, sin el factor de FCC.',
       {tam:8.3,color:[110,118,112]});
 
