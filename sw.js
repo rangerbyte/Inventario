@@ -20,7 +20,7 @@
    Las cachés de teselas NO llevan la versión en el nombre: al actualizar la app no se
    pierden los mapas descargados. Sus nombres los usa también index.html.
    ============================================================ */
-const VERSION = '2026-12-26b';
+const VERSION = '2027-01-01b';
 const C_APP = 'inv-app-' + VERSION;
 const C_LIBS = 'inv-libs-v1';
 const C_TESELAS = 'inv-teselas-v1';

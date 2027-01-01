@@ -6,7 +6,7 @@
      y la barra inferior se separe con las safe-area-inset. NO se bloquea el zoom: en campo,
      con sol de frente, mucha gente necesita ampliar. -->
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1f6b3b">
+<meta name="theme-color" content="#ffffff">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -50,38 +50,6 @@
   table.res td:first-child,table.res th:first-child{text-align:left}
   table.res tr.tot td{background:#f5f8f5;font-weight:800}
   .oculto{display:none!important}
-
-  /* ---- Pantalla de mapa ----
-     Pensada para un móvil de 6,6" en vertical (unos 390–412 × 850–915 px CSS): barra de
-     arriba fina, el mapa ocupando todo lo posible y los mandos en una barra inferior de
-     cuatro botones iguales, al alcance del pulgar. Lo que aparece a demanda (radios del
-     radar, capas SIGPAC) sale justo encima de esa barra, sin tapar el centro del mapa,
-     que es donde está uno. Cada botón dice lo que hace: con guantes o al sol no se
-     adivinan iconos. */
-  #pantallaMapa{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;
-    height:100dvh}
-  #pantallaMapa .barra{display:flex;align-items:center;gap:8px;background:var(--verde);color:#fff;
-    padding:calc(env(safe-area-inset-top) + 5px) 8px 5px;box-shadow:0 2px 8px rgba(0,0,0,.25);z-index:2;flex:0 0 auto}
-  #pantallaMapa .barra b{flex:1;min-width:0;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #pantallaMapa .barra b small{font-weight:600;opacity:.85;font-size:12.5px}
-  #pantallaMapa .barra button{border:none;background:rgba(255,255,255,.16);color:#fff;border-radius:10px;
-    min-height:40px;padding:0 12px;font:700 14.5px/1 inherit;cursor:pointer;flex:0 0 auto}
-  #mapaCaja{flex:1;min-height:0;position:relative}
-  #mapa{position:absolute;inset:0;background:#dfe5e1}
-
-  /* Barra inferior de mandos */
-  .mapaPie{flex:0 0 auto;display:grid;grid-template-columns:repeat(7,1fr);gap:6px;background:var(--pan);
-    border-top:1px solid var(--bor);padding:6px 6px calc(6px + env(safe-area-inset-bottom));
-    box-shadow:0 -2px 10px rgba(0,0,0,.12);z-index:2}
-  .mapaPie button{min-width:0;min-height:56px;border:1px solid var(--bor);border-radius:12px;background:#fff;
-    color:var(--txt);cursor:pointer;touch-action:manipulation;padding:4px 2px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-  .mapaPie button .ic{font-size:20px;line-height:1}
-  .mapaPie button .et{font:700 11.5px/1.1 inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .mapaPie button:active{background:var(--verde-cla)}
-  #btnSigpacMapa.activo{background:#fff3c4;border-color:#e0b000;color:#6b4b00}
-  #btnRadar.activo{background:#10261a;color:#7dffa8;border-color:#10261a}
-  #btnArb.activo{background:#fff6d6;border-color:#f2c94c;color:#5c4400}
 
   /* ---- Estudio del arbolado: hoja inferior y tira compacta ----
      La hoja lleva los mandos y los resultados; mientras se elige, se dibuja o se cuentan
@@ -161,22 +129,8 @@
   .leaflet-popup-content{margin:10px 12px;font-size:13.5px;line-height:1.4}
   .leaflet-container a.leaflet-popup-close-button{width:32px;height:32px;font:22px/30px system-ui}
 
-  .radarEt{font:800 11px/1 system-ui,sans-serif;color:#fff;white-space:nowrap;
+  .rotuloMapa{font:800 11px/1 system-ui,sans-serif;color:#fff;white-space:nowrap;
     text-shadow:0 0 3px #000,0 0 3px #000,0 0 2px #000;transform:translate(-50%,-50%)}
-  /* Radios del radar: abajo a la izquierda, encima de la barra; la atribución va a la derecha */
-  #radarRadios{position:absolute;z-index:1000;left:8px;bottom:8px;display:flex;gap:6px}
-  #radarRadios button{min-width:48px;height:46px;border-radius:11px;border:1px solid var(--bor);
-    background:#fff;color:var(--txt);font:800 15px/1 inherit;cursor:pointer;touch-action:manipulation;
-    box-shadow:0 2px 8px rgba(0,0,0,.25)}
-  #radarRadios button.sel{background:#10261a;color:#7dffa8;border-color:#10261a}
-  #radarRadios button.giro{margin-left:6px}
-  #radarRadios button.giro.parado{background:#fff3c4;border-color:#e0b000;color:#6b4b00}
-  /* Barrido: una línea que gira en el sentido de las agujas del reloj con su estela. El giro
-     lo lleva JS (radarGira) para que la etiqueta de grados vaya con la línea. */
-  .barrido,.radarRosa{position:absolute;pointer-events:none;overflow:visible}
-  .radarGrado{position:absolute;transform:translate(-50%,-50%);pointer-events:none;white-space:nowrap;
-    font:800 11.5px/1 system-ui,sans-serif;color:#7dffa8;background:rgba(10,30,18,.78);padding:2px 5px;border-radius:6px;
-    font-variant-numeric:tabular-nums}
   #mapaMsg{position:absolute;z-index:1000;left:50%;top:50%;transform:translate(-50%,-50%);
     background:#fff;border:1px solid var(--bor);border-radius:12px;padding:12px 16px;font-size:14px;
     max-width:80%;text-align:center}
@@ -209,7 +163,7 @@
   .offMapa div small{color:var(--gris);font-size:11.5px}
   .offMapa .arbBt{flex:0 0 auto;min-height:40px;padding:4px 10px}
   .offMapa.on{background:var(--verde-cla);border-color:#9fcdb0}
-  /* Menú de capas del botón 🗺 */
+  /* Menú de capas del botón «Capas» */
   #menuCapa{position:absolute;z-index:1004;left:8px;bottom:8px;width:min(290px,calc(100% - 16px));max-height:calc(100% - 16px);
     overflow-y:auto;background:#fff;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,.35);padding:6px 8px 8px;overscroll-behavior:contain}
   #menuCapa h4{margin:8px 2px 4px;font-size:11.5px;color:var(--gris);text-transform:uppercase;letter-spacing:.3px}
@@ -287,96 +241,239 @@
   .cpTarF{display:grid;grid-template-columns:minmax(70px,1fr) 1.3fr .9fr .9fr;gap:5px;align-items:center;margin:4px 0;color:var(--txt);font-size:13px}
   .cpTarF input[type=text]{height:38px;padding:0 6px;font-size:13.5px}
   .cpTarF span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+  .cpCopas{background:var(--verde-cla);border:1px solid #cfe3d4;border-radius:10px;padding:4px 8px;margin:6px 0}
+  .cpFijo{flex:1;display:flex;align-items:center;font-weight:800;font-size:13.5px;color:var(--verde)}
+  .fichaCopa{overflow-wrap:anywhere}
+  .fichaCl.fichaCopa .spBots{grid-template-columns:1fr 1fr 1fr;gap:5px;margin:4px 0}
+  .fichaCl.fichaCopa .spBots button{font-size:12.5px;padding:0 2px}
+  .fichaCl .cdBots{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:4px 0}
+  .fichaCl .cdBots button{min-height:40px;border-radius:10px;border:1px solid var(--bor);background:#fff;
+    font:800 14px/1 system-ui,sans-serif;color:var(--txt);cursor:pointer}
+  .fichaCl .cdBots button.sel{background:#1b5e20;border-color:#1b5e20;color:#fff}
+  .fichaCl .cdFila{display:flex;align-items:center;gap:8px;margin:4px 0}
+  .fichaCl .cdFila input{flex:1;min-width:0;height:42px;font-size:16px}
+  .fichaCl .cdTxt{flex:1;font-size:12px;line-height:1.25}
   .cpTarCab{font-size:11px;font-weight:800;color:var(--gris);text-transform:uppercase}
 
-  /* Pantallas estrechas (6,1" o menos): los botones de la barra de arriba, solo con icono */
-  /* Con tres botones arriba, en móviles de hasta 6,7" (≤ 430 px) Limpiar y Completa se
-     quedan en icono para que se lea el título; «Sin red» mantiene la palabra, que el 📥
-     solo no se entiende. */
-  @media (max-width:430px){
-    #btnLimpiar .largo,#btnPantalla .largo{display:none}
-  }
-  @media (max-width:370px){
-    #pantallaMapa .barra .largo{display:none}
-  }
-  /* Siete botones abajo en un móvil en vertical: unos 45 px cada uno. Para que se lea la
-     palabra entera («Topográfico», «Inventario», «Mi posición») en vez de cortarla con
-     «…», se aprieta el hueco entre botones y la etiqueta pasa a dos líneas, partiendo por
-     sílabas (con guion) donde el navegador sabe hacerlo; nombres de capa muy largos se
-     quedan en dos líneas con «…». */
-  @media (max-width:500px){
-    .mapaPie{gap:3px;padding-left:3px;padding-right:3px}
-    .mapaPie button{padding:3px 1px;gap:2px;border-radius:10px}
-    .mapaPie button .ic{font-size:18px}
-    .mapaPie button .et{font-size:10.5px;line-height:1.08;white-space:normal;text-align:center;
-      -webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere;
-      display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2}
-  }
-  /* En horizontal, lo que abren los botones de abajo (capas, sin red, buscar, campo,
-     estudio) sale en una columna a la derecha de 1/3 del ancho, de arriba abajo, y el mapa
-     se queda con los otros 2/3 para que el panel no tape nada. */
-  @media (orientation:landscape){
-    #panelArb,#panelRed,#panelBus,#panelCampo,#menuCapa{left:auto;right:0;top:0;bottom:0;width:33.333%;
-      max-height:none;border-radius:0;box-shadow:-3px 0 12px rgba(0,0,0,.22);
-      padding-right:calc(12px + env(safe-area-inset-right))}
-    #mapaCaja:has(> #panelArb:not(.oculto), > #panelRed:not(.oculto), > #panelBus:not(.oculto),
-      > #panelCampo:not(.oculto), > #menuCapa:not(.oculto)) :is(#mapa){right:33.333%}
-    #mapaCaja:has(> #panelArb:not(.oculto), > #panelRed:not(.oculto), > #panelBus:not(.oculto),
-      > #panelCampo:not(.oculto), > #menuCapa:not(.oculto)) :is(#avisoMapa,#mapaMsg){left:33.333%;max-width:58%}
-  }
+  /* ============================================================
+     INTERFAZ
+     El mapa ocupa toda la pantalla. En vertical: cuatro mandos abajo y los paneles como hoja
+     inferior. En horizontal: los mandos pasan a la izquierda y los paneles a una columna a la
+     derecha, con el mapa entre los dos. Un solo color de acento, sin adornos.
+     ============================================================ */
+  button,select,input{font-family:inherit}
+  .ico{width:24px;height:24px;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  #pantallaMapa{position:fixed;inset:0;height:100dvh;display:flex;flex-direction:column;background:#fff}
+  #mapaCaja{flex:1;min-height:0;min-width:0;position:relative}
+  #mapa{position:absolute;inset:0;background:#dfe5e1}
+  .mapaPie{flex:0 0 auto;display:flex;background:#fff;z-index:2;
+    padding:4px calc(8px + env(safe-area-inset-right)) calc(4px + env(safe-area-inset-bottom)) calc(8px + env(safe-area-inset-left))}
+  .mapaPie button{flex:1;min-width:0;min-height:54px;border:0;border-radius:14px;background:none;color:#5d6862;cursor:pointer;
+    touch-action:manipulation;padding:4px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+    font-size:12px;font-weight:600;line-height:1.1}
+  .mapaPie button.activo,.mapaPie button[aria-expanded=true]{color:var(--verde)}
+  .mapaPie button[aria-expanded=true]{background:var(--verde-cla)}
 
+  /* Sobre el mapa: zoom y posición */
+  .leaflet-top{top:env(safe-area-inset-top)}
+  .leaflet-right{right:env(safe-area-inset-right)}
+  #mapa .leaflet-bar{border:0;border-radius:14px;overflow:hidden;box-shadow:0 1px 6px rgba(0,0,0,.22)}
+  #mapa .leaflet-bar a{width:44px;height:44px;line-height:44px;font-size:20px;color:#2b3630;border-color:#eef1ef}
+  #btnMiPos{position:absolute;z-index:1000;top:calc(110px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));width:44px;height:44px;
+    border:0;border-radius:14px;background:#fff;color:#1976d2;display:grid;place-items:center;cursor:pointer;box-shadow:0 1px 6px rgba(0,0,0,.22)}
+  #sinRed{position:absolute;z-index:1000;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));margin:0;padding:5px 10px;border-radius:10px}
+  #avisoMapa{top:calc(12px + env(safe-area-inset-top));max-width:calc(100% - 150px);border-radius:12px}
+  #btnClases,#btnPies{display:none}                 /* los dos mandos están en la hoja del estudio */
+  #tiraArb{left:10px;right:10px;bottom:10px;max-width:560px;margin:0 auto;padding:8px;border-radius:16px;box-shadow:0 2px 14px rgba(0,0,0,.2)}
+  #tiraTxt{font-size:13px;color:#4b5650}
+
+  /* Paneles: hoja inferior */
+  #panelArb,#panelRed,#panelBus,#panelCampo,#panelMas,#menuCapa{position:absolute;z-index:1003;left:0;right:0;top:auto;bottom:0;width:auto;
+    max-height:72%;overflow-y:auto;overscroll-behavior:contain;background:#fff;border-radius:20px 20px 0 0;box-shadow:0 -2px 16px rgba(0,0,0,.14);
+    padding:0 16px 16px;font-size:14px}
+  #panelArb .arbCab,#panelRed .arbCab,#panelBus .arbCab,#panelCampo .arbCab,#panelMas .arbCab{position:sticky;top:0;z-index:2;background:#fff;
+    display:flex;align-items:center;padding:10px 0 6px;margin:0}
+  #panelArb .arbCab b,#panelRed .arbCab b,#panelBus .arbCab b,#panelCampo .arbCab b,#panelMas .arbCab b{flex:1;font-size:18px;font-weight:700;color:var(--txt)}
+  #panelArb .arbCab button,#panelRed .arbCab button,#panelBus .arbCab button,#panelCampo .arbCab button,#panelMas .arbCab button{border:0;background:#f2f5f3;color:#4b5650;
+    width:40px;min-width:40px;height:40px;border-radius:20px;display:grid;place-items:center;cursor:pointer}
+  .arbCab .ico{width:18px;height:18px}
+  #panelArb h4,#panelRed h4,#panelBus h4,#panelCampo h4,#menuCapa h4{margin:18px 0 6px;font-size:13px;font-weight:700;color:#5d6862;text-transform:none;letter-spacing:0}
+  label.campo{font-weight:600}
+  input[type=text],#panelBus select,#panelArb select{border-color:#dde3df;border-radius:12px;font-size:16px}
+  .arbFila{gap:8px;margin:8px 0}
+  .arbFila:not(:has(> :not(:disabled):not(.oculto))){display:none}
+  .arbBt{min-height:46px;border:0;border-radius:12px;background:#f2f5f3;font-size:14px;font-weight:600;line-height:1.15}
+  .arbBt.on{background:var(--verde-cla);color:var(--verde)}
+  .arbBt.sec{background:none;color:#8e2b22;min-height:40px}
+  #panelArb .arbBt:disabled,#cpPdf:disabled,#cpCsv:disabled,#cpKmz:disabled{display:none}   /* solo se ve lo que se puede hacer ahora */
+  .arbHint{font-size:13px;color:#5d6862}
+  .arbEst{border:0;border-radius:12px;background:#f5f7f5}
+  .arbEst:empty{display:none}
+  .arbRes div{border:0;border-radius:12px;background:#f5f7f5;padding:8px 12px}
+  .arbRes small{font-size:11.5px;font-weight:600}
+  .arbRes span{font-size:18px;font-weight:700}
+  table.res th,table.res td{border:0;border-bottom:1px solid #e9eeea}
+  table.res th{background:none;color:#5d6862;font-weight:600}
+  table.res tr.tot td{background:none}
+  details.mas{border-top:1px solid #e9eeea;margin:0}
+  details.mas:first-of-type{margin-top:12px}
+  details.mas > summary{list-style:none;cursor:pointer;min-height:48px;display:flex;align-items:center;gap:8px;font-size:14.5px;font-weight:600}
+  details.mas > summary::-webkit-details-marker{display:none}
+  details.mas > summary::after{content:'';margin-left:auto;width:8px;height:8px;border-right:2px solid #8a938c;border-bottom:2px solid #8a938c;transform:rotate(45deg);transition:transform .15s}
+  details.mas[open] > summary::after{transform:rotate(-135deg)}
+  details.mas > summary small{color:#5d6862;font-weight:600}
+  .offMapa,#busMunes button,#busHist button{border-color:#e3e8e5}
+
+  /* Más */
+  #panelMas button.op{width:100%;display:flex;align-items:center;gap:14px;min-height:52px;border:0;border-bottom:1px solid #eef1ef;background:none;color:var(--txt);
+    font-size:15.5px;font-weight:500;text-align:left;padding:0;cursor:pointer}
+  #panelMas button.op:last-child{border-bottom:0;color:#8e2b22}
+  #panelMas .op .et{flex:1}
+  #panelMas .op .ico{color:#5d6862}
+  #panelMas .op .int{width:44px;height:26px;border-radius:13px;background:#d3dad6;position:relative;transition:background .15s}
+  #panelMas .op .int::after{content:'';position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:10px;background:#fff;transition:left .15s}
+  #panelMas .op.activo .int{background:var(--verde)}
+  #panelMas .op.activo .int::after{left:21px}
+  #panelMas #btnSigpacMapa.activo{background:none;color:var(--txt)}
+
+  /* Capas */
+  #menuCapa button{border:0;border-radius:12px;font-weight:500;font-size:15px;margin:0}
+  #menuCapa button.sel{background:var(--verde-cla);color:var(--verde);font-weight:700}
+  #menuCapa button.sel small{color:var(--verde)}
+  #menuCapa button.imp{color:var(--verde)}
+
+  /* Parcela */
+  .cpAct{border:0;padding:0;margin:0;background:none}
+  .cpAct .cpTit{color:var(--txt);font-size:15px;font-weight:700}
+  .cpAct .cpTit small{font-weight:500;color:#5d6862}
+  .cpSeg{display:flex;background:#f2f5f3;border-radius:12px;padding:3px;margin:8px 0}
+  .cpSeg button{flex:1;min-height:40px;border:0;border-radius:10px;background:none;color:#5d6862;font-size:14px;font-weight:600;cursor:pointer;touch-action:manipulation}
+  .cpSeg button.sel{background:#fff;color:var(--txt);box-shadow:0 1px 3px rgba(0,0,0,.14)}
+  .cpSeg button.sel.rojo{color:var(--rojo)}
+  .cpCopas{background:none;border:0;padding:0;margin:0}
+  .cpChips button{border:0;background:#f2f5f3;font-size:13.5px;font-weight:600;padding:0 14px}
+  .cpChips button[data-e]{border-left:0}
+  .cpChips button[data-e]:not(.sel)::before{content:'';display:inline-block;width:8px;height:8px;border-radius:4px;background:var(--c);margin-right:7px}
+  .cpFila{border-bottom:1px solid #eef1ef;padding:5px 0}
+  .cpFila .cpCl{font-weight:600}
+  .cpFila .cpN{font-size:19px;font-weight:700}
+  .cpFila button{width:46px;height:44px;border:0;border-radius:12px;background:#f2f5f3;font-size:22px;font-weight:500}
+  .cpFila button.mas{background:var(--verde-cla);color:var(--verde)}
+  #cpMsg,#arbEstado{position:sticky;bottom:0;z-index:1}
+  #cpMsg{background:#edf4ef;box-shadow:0 -6px 12px #fff}
+  #arbEstado{position:static}
+  .fichaCl .clBots button,.fichaCl .spBots button,.fichaCl .cdBots button{border-color:#e3e8e5;font-weight:600}
+  .fichaCl small{text-transform:none;letter-spacing:0;font-weight:600;font-size:12px}
+  .leaflet-popup-content-wrapper{border-radius:16px}
+
+  /* Pantallas anchas en vertical (tablet, iPad): la hoja no se estira de lado a lado */
+  @media (orientation:portrait) and (min-width:700px){
+    #panelArb,#panelRed,#panelBus,#panelCampo,#panelMas,#menuCapa{left:50%;right:auto;width:min(640px,100%);transform:translateX(-50%);max-height:56%}
+    .mapaPie{justify-content:center}
+    .mapaPie button{max-width:150px}
+  }
+  @media (orientation:landscape){
+    #pantallaMapa{flex-direction:row-reverse;--col:clamp(300px,36vw,400px)}
+    .mapaPie{flex-direction:column;justify-content:center;gap:6px;width:calc(76px + env(safe-area-inset-left));
+      padding:calc(6px + env(safe-area-inset-top)) 6px calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left))}
+    .mapaPie button{flex:0 1 66px;min-height:48px}
+    #panelArb,#panelRed,#panelBus,#panelCampo,#panelMas,#menuCapa{left:auto;right:0;top:0;bottom:0;width:var(--col);max-height:none;border-radius:0;
+      box-shadow:-1px 0 0 #e3e8e5;padding-right:calc(16px + env(safe-area-inset-right))}
+    .conPanel #mapa{right:var(--col)}
+    .conPanel .leaflet-right{right:0}
+    .conPanel #btnMiPos{right:calc(var(--col) + 10px)}
+    .conPanel #avisoMapa,.conPanel #mapaMsg{left:calc((100% - var(--col))/2);max-width:calc(100% - var(--col) - 130px)}
+    .conPanel #tiraArb{right:calc(var(--col) + 10px)}
+  }
+  #arbClases{overflow-x:auto}
 </style>
 </head>
 <body>
 
 <!-- ===== Pantalla de mapa ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-capas" viewBox="0 0 24 24"><path d="M12 3 3 8l9 5 9-5-9-5zM3 12.5l9 5 9-5M3 17l9 5 9-5"/></symbol>
+  <symbol id="i-parcela" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/><path d="M12 12l6-6.5"/></symbol>
+  <symbol id="i-estudio" viewBox="0 0 24 24"><path d="M12 22v-8M12 17l3.5-3.5M12 15.5a6.5 6.5 0 1 0-6.5-6.5A6.5 6.5 0 0 0 12 15.5z"/></symbol>
+  <symbol id="i-mas" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-buscar" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></symbol>
+  <symbol id="i-recintos" viewBox="0 0 24 24"><path d="M3 5l7-2 11 4-2 13-9 1-6-5zM10 3l1 9 9 1M11 12l-1 9"/></symbol>
+  <symbol id="i-descarga" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16"/></symbol>
+  <symbol id="i-pantalla" viewBox="0 0 24 24"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></symbol>
+  <symbol id="i-borrar" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13h9l1-13"/></symbol>
+  <symbol id="i-pos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="2" fill="currentColor"/><path d="M12 2v3.5M12 18.5V22M2 12h3.5M18.5 12H22"/></symbol>
+  <symbol id="i-cerrar" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+</svg>
 <div id="pantallaMapa">
-  <div class="barra">
-    <b>🌳 Inventario <small id="barraCapa"></small><span id="sinRed" class="oculto">sin red</span></b>
-    <button id="btnRed" aria-label="Trabajar sin cobertura: guardar mapas en el teléfono">📥<span class="largo"> Sin red</span></button>
-    <button id="btnLimpiar" aria-label="Limpiar todos los elementos del mapa">🧹<span class="largo"> Limpiar</span></button>
-    <button id="btnPantalla" aria-label="Pantalla completa">⛶<span class="largo"> Completa</span></button>
-  </div>
   <div id="mapaCaja">
     <div id="mapa"></div>
+    <span id="sinRed" class="oculto">sin red</span>
+    <span class="oculto"><span id="nomCapa"></span><span id="barraCapa"></span></span>
+    <button id="btnMiPos" aria-label="Centrar en mi posición"><svg class="ico" aria-hidden="true"><use href="#i-pos"/></svg></button>
     <div id="mapaMsg">Cargando mapa…</div>
     <div id="avisoMapa" class="oculto" role="status"></div>
-    <div id="radarRadios" class="oculto" role="group" aria-label="Radio del radar">
-      <button data-r="8">8</button><button data-r="18">18</button><button data-r="otro" aria-label="Otro radio">✎</button>
-      <button id="radarGiroBtn" class="giro" aria-label="Pausar el giro de la línea del radar" aria-pressed="false">⏸</button>
-    </div>
-    <button id="btnClases" aria-label="Poner la clase diamétrica a cada árbol tocando su copa">📏 Clases</button>
-    <button id="btnPies" class="oculto" aria-label="Añadir pies a mano: cada toque dentro de la parcela suma un árbol">➕ Pies</button>
+    <button id="btnClases" aria-label="Poner la clase diamétrica a cada árbol tocando su copa">Clases</button>
+    <button id="btnPies" class="oculto" aria-label="Añadir pies a mano: cada toque dentro de la parcela suma un árbol">Pies</button>
     <div id="menuCapa" class="oculto" role="menu" aria-label="Capas del mapa"></div>
     <!-- ===== Estudio del arbolado ===== -->
     <div id="tiraArb" class="oculto"><div id="tiraTxt"></div><div id="tiraBots"></div></div>
     <div id="panelArb" class="oculto">
-      <div class="arbCab"><b>🌳 Estudio del arbolado</b><button id="arbCerrar" aria-label="Plegar el estudio">▾</button></div>
+      <div class="arbCab"><b>Estudio</b><button id="arbCerrar" aria-label="Plegar el estudio"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
       <label class="campo" for="monte">Monte, paraje o expediente</label>
       <input type="text" id="monte" placeholder="p. ej. MUP 112 — Rodal 3" autocomplete="off">
+      <div class="arbFila">
+        <button class="arbBt" id="arbParcelaBtn">Elegir parcelas</button>
+        <button class="arbBt" id="arbDibujarBtn">Dibujar a mano</button>
+      </div>
+      <div class="arbHint" id="arbParcelaInfo">Sin parcela. Pulsa «Elegir parcelas» y pincha los polígonos en el mapa.</div>
+      <div class="arbFila">
+        <button class="arbBt pri" id="arbIniciarBtn" disabled>Iniciar estudio</button>
+        <button class="arbBt" id="arbFinalizarBtn" disabled>Finalizar estudio</button>
+      </div>
+      <div class="arbFila"><button class="arbBt" id="arbManoBtn" disabled>Añadir pies a mano</button></div>
+      <div class="arbEst" id="arbEstado">Elige primero la parcela.</div>
+      <div id="arbResCaja">
+      <div class="arbRes">
+        <div><small>Árboles</small><span id="arbCuenta">0</span></div>
+        <div><small>Densidad (árb/ha)</small><span id="arbDens">—</span></div>
+        <div><small>Superficie (ha)</small><span id="arbSup">—</span></div>
+        <div><small>FCC estimada (%)</small><span id="arbFcc">—</span></div>
+      </div>
+      <details class="mas"><summary>Más medidas</summary><div class="arbRes">
+        <div><small>Ø copa medio (m)</small><span id="arbDiam">—</span></div>
+        <div><small>Ø copa mediana (m)</small><span id="arbDiamMed">—</span></div>
+        <div><small>Área basimétrica (m²/ha)</small><span id="arbAB">—</span></div>
+        <div><small>Área basim. total (m²)</small><span id="arbABTot">—</span></div>
+        <div><small>Ø medio cuadrático (cm)</small><span id="arbDg">—</span></div>
+        <div><small>Marco real (m)</small><span id="arbMarco">—</span></div>
+      </div></details>
+      </div>
+      <div class="arbFila"><button class="arbBt" id="arbClasesBtn" disabled>Poner clases diamétricas</button></div>
+      <div id="arbClases"></div>
+      <div class="arbFila">
+        <button class="arbBt pri" id="arbCompartirBtn" disabled>Resumen PDF</button>
+        <button class="arbBt" id="arbKmlBtn" disabled>Compartir KMZ (clases)</button>
+      </div>
+      <div class="arbFila">
+        <button class="arbBt" id="arbDeshacerBtn" disabled>Deshacer el último</button>
+        <button class="arbBt sec" id="arbBorrarBtn" disabled>Borrar el estudio</button>
+      </div>
+      <details class="mas"><summary>Detección de copas</summary>
+      <div class="arbFila">
+        <select id="arbFuente" aria-label="Detectar sobre">
+          <option value="ambas" selected>Ambas — recomendado</option>
+          <option value="lidar">Solo LiDAR</option>
+          <option value="orto">Solo ortofoto</option>
+        </select>
+      </div>
+      <div class="arbHint" id="arbFuenteHint"></div>
+      <div class="arbFila"><button class="arbBt" id="arbAutoBtn" disabled>Volver a detectar</button></div>
+      </details>
+      <details class="mas"><summary>Ayuda</summary>
       <div class="arbHint">Cuenta los pies de una parcela pinchándolos uno a uno sobre la ortofoto y devuelve la
         <b>densidad</b> en <b>árboles/hectárea</b>. La parcela puede ser cualquier polígono del mapa: uno
         <b>dibujado a mano</b>, un <b>recinto o parcela de SIGPAC</b> dibujados desde su ficha. Puedes elegir
         <b>varias parcelas</b>: se estudian juntas, como una sola superficie.</div>
-      <div class="arbFila">
-        <button class="arbBt" id="arbParcelaBtn">🎯 Elegir parcelas</button>
-        <button class="arbBt" id="arbDibujarBtn">✏️ Dibujar a mano</button>
-      </div>
-      <div class="arbHint" id="arbParcelaInfo">Sin parcela. Pulsa «Elegir parcelas» y pincha los polígonos en el mapa.</div>
-      <div class="arbFila">
-        <button class="arbBt pri" id="arbIniciarBtn" disabled>▶️ Iniciar estudio</button>
-        <button class="arbBt" id="arbFinalizarBtn" disabled>⏹️ Finalizar estudio</button>
-      </div>
-      <div class="arbFila"><button class="arbBt" id="arbManoBtn" disabled>➕ Añadir pies a mano</button></div>
-      <div class="arbFila">
-        <select id="arbFuente" aria-label="Detectar sobre">
-          <option value="ambas" selected>🛰️+🌳 Ambas — recomendado</option>
-          <option value="lidar">🌳 Solo LiDAR</option>
-          <option value="orto">🛰️ Solo ortofoto</option>
-        </select>
-      </div>
-      <div class="arbHint" id="arbFuenteHint"></div>
-      <div class="arbFila"><button class="arbBt" id="arbAutoBtn" disabled>🔄 Volver a detectar</button></div>
       <div class="arbHint">Al <b>iniciar el estudio</b> se detectan siempre las copas con la fuente elegida y
         se entra a repasarlas. Si el estudio ya tenía su detección, se reanuda sin repetirla, para no perder tus
         correcciones; «Volver a detectar» la rehace (por ejemplo, tras cambiar de fuente).</div>
@@ -385,18 +482,6 @@
         <b>arbolado disperso</b> (dehesa, frutal, monte claro). En <b>masa cerrada</b> las copas se tocan y se
         cuentan como una sola: la app lo detecta y te avisa de que la cifra no es fiable. Ninguna fuente arregla
         eso; solo lo alivia.</div>
-      <div class="arbRes">
-        <div><small>Árboles</small><span id="arbCuenta">0</span></div>
-        <div><small>Superficie (ha)</small><span id="arbSup">—</span></div>
-        <div><small>Densidad (árb/ha)</small><span id="arbDens">—</span></div>
-        <div><small>FCC estimada (%)</small><span id="arbFcc">—</span></div>
-        <div><small>Ø copa medio (m)</small><span id="arbDiam">—</span></div>
-        <div><small>Ø copa mediana (m)</small><span id="arbDiamMed">—</span></div>
-        <div><small>Área basimétrica (m²/ha)</small><span id="arbAB">—</span></div>
-        <div><small>Área basim. total (m²)</small><span id="arbABTot">—</span></div>
-        <div><small>Ø medio cuadrático (cm)</small><span id="arbDg">—</span></div>
-        <div><small>Marco real (m)</small><span id="arbMarco">—</span></div>
-      </div>
       <div class="arbHint">El <b>Ø de copa</b> sale de la superficie de cada mancha detectada, no del tronco.
         <b>No es el diámetro normal</b> (a 1,30 m): el tronco no se ve desde el aire, lo tapa su propia copa.
         Solo aparece tras una detección; contando a mano no hay copas que medir.</div>
@@ -404,83 +489,79 @@
         <b>Ø medio cuadrático</b> salen de los pies con clase diamétrica, tomando para cada uno la marca de su
         clase (14,5 · 24,5 · 34,5 · 44,5 · 54,5 cm). Aparecen en cuanto haya pies con clase. El <b>marco real</b>
         es el lado del cuadrado que correspondería a cada árbol si estuvieran en cuadrícula.</div>
-      <div class="arbFila">
-        <button class="arbBt" id="arbDeshacerBtn" disabled>↩️ Deshacer el último</button>
-        <button class="arbBt" id="arbBorrarBtn" disabled>🗑 Borrar el estudio</button>
-      </div>
-      <div class="arbFila">
-        <button class="arbBt pri" id="arbCompartirBtn" disabled>📄 Resumen PDF</button>
-        <button class="arbBt" id="arbKmlBtn" disabled>🗺 Compartir KMZ (clases)</button>
-      </div>
-      <div class="arbEst" id="arbEstado">Elige primero la parcela.</div>
-      <div class="arbFila"><button class="arbBt" id="arbClasesBtn" disabled>📏 Poner clases diamétricas</button></div>
-      <div id="arbClases"></div>
       <div class="arbHint">Al elegir, cada toque sobre un polígono lo <b>añade</b> y un toque sobre uno ya elegido
         lo <b>quita</b>. Para terminar de elegir, pulsa «Terminar» en la tira de abajo o «Iniciar estudio».</div>
       <div class="arbHint">Con el estudio en marcha, cada toque dentro de la parcela deja un punto y suma un árbol;
         los toques fuera del polígono no cuentan, para que la densidad sea la de esa parcela y no la del entorno.
         Acércate lo suficiente para distinguir los pies: puedes moverte y hacer zoom sin salir del estudio, y el
         contador no se reinicia. Los pies detectados salen <b>huecos</b> y los tuyos <b>macizos</b>.
-        Para marcar árboles a mano sin detectar nada, usa <b>«➕ Añadir pies a mano»</b> (o «➕ Pies» en el mapa).</div>
+        Para marcar árboles a mano sin detectar nada, usa <b>«Añadir pies a mano»</b>.</div>
+      </details>
     </div>
     <!-- ===== Trabajo sin cobertura ===== -->
     <div id="panelRed" class="oculto">
-      <div class="arbCab"><b>📥 Trabajar sin cobertura</b><button id="redCerrar" aria-label="Cerrar">▾</button></div>
+      <div class="arbCab"><b>Mapas sin cobertura</b><button id="redCerrar" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
       <div id="redApp" class="redApp"></div>
-      <div class="arbHint">En el monte suele no haber red. Antes de ir, con cobertura (mejor con wifi), descarga aquí los
-        mapas de la zona: quedan guardados en el teléfono y se ven sin conexión. Lo que ya hayas mirado con red también
-        queda guardado.</div>
       <h4>Mapas</h4>
       <div id="redCapas"></div>
       <h4>Zona</h4>
       <div class="arbFila">
-        <button class="arbBt" data-z="vista">🔲 Lo que se ve</button>
-        <button class="arbBt" data-z="parcela">🌳 Parcelas del estudio</button>
+        <button class="arbBt" data-z="vista">Lo que se ve</button>
+        <button class="arbBt" data-z="parcela">Parcelas del estudio</button>
       </div>
       <div class="arbHint" id="redCalc"></div>
-      <div class="arbFila"><button class="arbBt pri" id="redBajar">📥 Descargar</button></div>
+      <div class="arbFila"><button class="arbBt pri" id="redBajar">Descargar</button></div>
       <div id="redProg" class="oculto">
         <div class="progRed"><i id="redBarra"></i></div>
         <div class="arbHint" id="redProgTxt"></div>
-        <div class="arbFila"><button class="arbBt" id="redParar">✖ Parar</button></div>
+        <div class="arbFila"><button class="arbBt" id="redParar">Parar</button></div>
       </div>
       <div class="arbEst" id="redMsg"></div>
-      <div class="arbHint">Sin red <b>sí</b> funcionan: el mapa descargado, contar y deshacer pies, clases y especies,
-        el KMZ y el PDF (si se ha preparado con las parcelas del estudio). <b>No</b> funcionan: la ficha SIGPAC al tocar
-        el mapa, dibujar recintos nuevos y la detección de copas en parcelas que no se hayan detectado antes con red.</div>
       <h4 id="offTit">Mapas de otras aplicaciones</h4>
-      <div class="arbHint">Importa mapas ya preparados para usar sin red en otras apps (Guru Maps, Locus, OsmAnd, QGIS/QField,
-        MOBAC, OruxMaps…): archivos <b>MBTiles</b> (.mbtiles), <b>SQLiteDB</b> (.sqlitedb) o <b>GeoPackage</b> (.gpkg) de
-        imágenes en Web Mercator, y mapas vectoriales <b>Mapsforge</b> (.map, como los de OpenAndroMaps), que la app dibuja
-        con su propio estilo. Se copian al teléfono, así que el archivo original se puede borrar después, y se encienden desde el
-        botón 🗺 del mapa, encima de la capa base.</div>
       <div id="offLista"></div>
-      <div class="arbFila"><button class="arbBt pri" id="offImportar">📂 Importar mapa</button></div>
+      <div class="arbFila"><button class="arbBt pri" id="offImportar">Importar mapa</button></div>
       <input type="file" id="offArchivo" class="oculto">
       <div id="offProg" class="oculto">
         <div class="progRed"><i id="offBarra"></i></div>
         <div class="arbHint" id="offProgTxt"></div>
-        <div class="arbFila"><button class="arbBt" id="offParar">✖ Parar</button></div>
+        <div class="arbFila"><button class="arbBt" id="offParar">Parar</button></div>
       </div>
       <div class="arbEst oculto" id="offMsg"></div>
       <h4>Espacio</h4>
       <div class="arbHint" id="redUso">—</div>
-      <div class="arbFila"><button class="arbBt" id="redVaciar">🗑 Vaciar los mapas guardados</button></div>
+      <div class="arbFila"><button class="arbBt" id="redVaciar">Vaciar los mapas guardados</button></div>
+      <details class="mas"><summary>Ayuda</summary>
+      <div class="arbHint">En el monte suele no haber red. Antes de ir, con cobertura (mejor con wifi), descarga aquí los
+        mapas de la zona: quedan guardados en el teléfono y se ven sin conexión. Lo que ya hayas mirado con red también
+        queda guardado.</div>
+      <div class="arbHint">Sin red <b>sí</b> funcionan: el mapa descargado, contar y deshacer pies, clases y especies,
+        el KMZ y el PDF (si se ha preparado con las parcelas del estudio). <b>No</b> funcionan: la ficha SIGPAC al tocar
+        el mapa, dibujar recintos nuevos y la detección de copas en parcelas que no se hayan detectado antes con red.</div>
+      <div class="arbHint">Importa mapas ya preparados para usar sin red en otras apps (Guru Maps, Locus, OsmAnd, QGIS/QField,
+        MOBAC, OruxMaps…): archivos <b>MBTiles</b> (.mbtiles), <b>SQLiteDB</b> (.sqlitedb) o <b>GeoPackage</b> (.gpkg) de
+        imágenes en Web Mercator, y mapas vectoriales <b>Mapsforge</b> (.map, como los de OpenAndroMaps), que la app dibuja
+        con su propio estilo. Se copian al teléfono, así que el archivo original se puede borrar después, y se encienden desde el
+        botón «Capas» del mapa, encima de la capa base.</div>
+      </details>
     </div>
     <!-- ===== Inventario por parcelas de campo ===== -->
     <div id="panelCampo" class="oculto">
-      <div class="arbCab"><b>📋 Inventario · parcelas de campo</b><button id="campoCerrar" aria-label="Cerrar">▾</button></div>
-      <div class="arbHint">Eliges el <b>radio de la parcela circular</b> (8, 12,5 o 25 m), te sitúas en su <b>centro</b> y la
-        geolocalizas: su círculo aparece en el mapa. Cuentas los pies por <b>especie</b> y <b>clase diamétrica</b> (20 a 60 cm),
-        marcas los que se <b>cortarían</b> y la app calcula pies/ha, área basimétrica, Ø medio cuadrático y volumen, antes y
-        después de la corta. En las parcelas de <b>8 m</b> puedes contar además, por separado, las <b>plantas</b> vivas y las <b>marras</b>: la densidad total es la suma de las dos.</div>
-      <h4>Datos del rodal</h4>
+      <div class="arbCab"><b>Parcela</b><button id="campoCerrar" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+      <div class="cpAct" id="cpAct"></div>
+      <div class="cpLista" id="cpLista"></div>
+      <div id="cpRes"></div>
+      <div class="arbFila">
+        <button class="arbBt pri" id="cpPdf" disabled>Guardar PDF</button>
+        <button class="arbBt" id="cpCsv" disabled>Datos CSV</button>
+      </div>
+      <div class="arbFila"><button class="arbBt" id="cpKmz" disabled>Exportar copas en KMZ</button></div>
+      <details class="mas"><summary>Datos del rodal y tarifas</summary>
       <div class="cpDatos">
         <div><label class="campo" for="cpSup">Superficie (ha)</label><input type="text" id="cpSup" inputmode="decimal" placeholder="p. ej. 12,5" autocomplete="off"></div>
         <div><label class="campo" for="cpFcc">FCC del rodal (%)</label><input type="text" id="cpFcc" inputmode="decimal" placeholder="p. ej. 35" autocomplete="off"></div>
       </div>
       <div class="arbFila oculto" id="cpDelEstudioFila"><button class="arbBt" id="cpDelEstudio"></button></div>
-      <details id="cpAvz">
+      <details class="mas" id="cpAvz">
         <summary>FCC dentro de las parcelas de muestreo: <b id="cpFccPTxt">100 %</b></summary>
         <label class="campo" for="cpFccP">FCC media dentro de las parcelas (%)</label>
         <input type="text" id="cpFccP" inputmode="decimal" value="100" autocomplete="off">
@@ -489,26 +570,35 @@
           cubierta media que tenían: la app usa FCC del rodal ÷ FCC de las parcelas, y si son iguales la densidad de las
           parcelas se aplica tal cual.</div>
       </details>
-      <details id="cpTarDet">
+      <details class="mas" id="cpTarDet">
         <summary>Tarifas de cubicación: V = a · d<sup>b</sup></summary>
         <div class="arbHint">Volumen con corteza de un pie (m³) según su diámetro d (cm). Las de serie son <b>genéricas y
           orientativas</b>: pon las del IFN de tu provincia para cada especie.</div>
         <div id="cpTar"></div>
       </details>
-      <div class="cpAct" id="cpAct"></div>
-      <h4>Parcelas guardadas</h4>
-      <div class="cpLista" id="cpLista"></div>
-      <div id="cpRes"></div>
-      <div class="arbFila">
-        <button class="arbBt pri" id="cpPdf" disabled>📄 Resumen PDF</button>
-        <button class="arbBt" id="cpCsv" disabled>📊 Datos CSV</button>
-      </div>
-      <div class="arbEst" id="cpMsg">Cuenta los pies de la parcela y pulsa «Guardar parcela».</div>
-      <div class="arbFila"><button class="arbBt" id="cpBorrar">🗑 Borrar el inventario de campo</button></div>
+      </details>
+      <details class="mas"><summary>Ayuda</summary>
+      <div class="arbHint">Eliges el <b>radio de la parcela circular</b> (8, 12,5, 25 o 56,4 m), te sitúas en su <b>centro</b> y la
+        geolocalizas: su círculo aparece en el mapa y el centro queda <b>fijo</b> hasta que lo elimines. Puedes <b>contar las copas</b>
+        de la parcela y poner a cada una su diámetro, especie y clase. Cuentas los pies por <b>especie</b> y <b>clase diamétrica</b> (20 a 60 cm),
+        marcas los que se <b>cortarían</b> y la app calcula pies/ha, área basimétrica, Ø medio cuadrático y volumen, antes y
+        después de la corta. En las parcelas de <b>8 m</b> puedes contar además, por separado, las <b>plantas</b> vivas y las <b>marras</b>: la densidad total es la suma de las dos.</div>
+      </details>
+      <div class="arbFila"><button class="arbBt sec" id="cpBorrar">Borrar el inventario de campo</button></div>
+      <div class="arbEst" id="cpMsg" role="status"></div>
+    </div>
+    <!-- ===== Más ===== -->
+    <div id="panelMas" class="oculto">
+      <div class="arbCab"><b>Más</b><button id="masCerrar" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
+      <button class="op" id="btnBuscar"><svg class="ico" aria-hidden="true"><use href="#i-buscar"/></svg><span class="et">Buscar parcela SIGPAC</span></button>
+      <button class="op" id="btnSigpacMapa" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#i-recintos"/></svg><span class="et">Recintos SIGPAC</span><span class="int"></span></button>
+      <button class="op" id="btnRed"><svg class="ico" aria-hidden="true"><use href="#i-descarga"/></svg><span class="et">Mapas sin cobertura</span></button>
+      <button class="op" id="btnPantalla"><svg class="ico" aria-hidden="true"><use href="#i-pantalla"/></svg><span class="et">Pantalla completa</span></button>
+      <button class="op" id="btnLimpiar"><svg class="ico" aria-hidden="true"><use href="#i-borrar"/></svg><span class="et">Limpiar el mapa</span></button>
     </div>
     <!-- ===== Buscar parcelas SIGPAC ===== -->
     <div id="panelBus" class="oculto">
-      <div class="arbCab"><b>🔎 Buscar en SIGPAC</b><button id="busCerrar" aria-label="Cerrar">▾</button></div>
+      <div class="arbCab"><b>Buscar en SIGPAC</b><button id="busCerrar" aria-label="Cerrar"><svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg></button></div>
       <label class="campo" for="busProv">Provincia</label>
       <select id="busProv"></select>
       <label class="campo" for="busMun">Término municipal — nombre o código SIGPAC</label>
@@ -526,7 +616,7 @@
           <div><label class="campo" for="busZon">Zona</label><input type="text" id="busZon" inputmode="numeric" value="0" autocomplete="off"></div>
         </div>
       </details>
-      <div class="arbFila"><button class="arbBt pri" id="busIr">🔎 Buscar y dibujar</button></div>
+      <div class="arbFila"><button class="arbBt pri" id="busIr">Buscar y dibujar</button></div>
       <div class="arbEst" id="busMsg">Elige provincia y término, escribe polígono y parcela. Sin recinto se dibuja la parcela entera.</div>
       <label class="campo" for="busRef">O pega la referencia completa</label>
       <input type="text" id="busRef" placeholder="prov:mun:pol:parc[:rec] — p. ej. 10:196:12:11" autocomplete="off" autocorrect="off" spellcheck="false">
@@ -536,15 +626,12 @@
       <div id="busHist"></div>
     </div>
   </div>
-  <div class="mapaPie">
-    <button id="btnCapa" aria-label="Cambiar capa del mapa"><span class="ic">🗺</span><span class="et" id="nomCapa">Topográfico</span></button>
-    <button id="btnSigpacMapa" aria-label="Encender o apagar los recintos SIGPAC; con ellos encendidos, tocar el mapa abre la ficha del recinto" aria-pressed="false"><span class="ic">🌾</span><span class="et">SIGPAC</span></button>
-    <button id="btnBuscar" aria-label="Buscar una parcela SIGPAC por término municipal, polígono y parcela"><span class="ic">🔎</span><span class="et">Buscar</span></button>
-    <button id="btnCampo" aria-label="Inventario por parcelas de campo de 8, 12,5 o 25 metros: contar pies por especie y clase diamétrica, cubicar y marcar la corta"><span class="ic">📋</span><span class="et">Inventario</span></button>
-    <button id="btnRadar" aria-label="Encender o apagar el radar de distancias"><span class="ic">📡</span><span class="et">Radar</span></button>
-    <button id="btnArb" aria-label="Estudio del arbolado"><span class="ic">🌳</span><span class="et">Estudio</span></button>
-    <button id="btnMiPos" aria-label="Centrar en mi posición"><span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1976d2" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6" fill="#1976d2" stroke="none"/><path d="M12 1.5v3.5M12 19v3.5M1.5 12H5M19 12h3.5"/></svg></span><span class="et">Mi posición</span></button>
-  </div>
+  <nav class="mapaPie">
+    <button id="btnCapa" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-capas"/></svg>Capas</button>
+    <button id="btnCampo" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-parcela"/></svg>Parcela</button>
+    <button id="btnArb" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-estudio"/></svg>Estudio</button>
+    <button id="btnMas" aria-expanded="false"><svg class="ico" aria-hidden="true"><use href="#i-mas"/></svg>Más</button>
+  </nav>
 </div>
 
 <script>
@@ -669,7 +756,7 @@ function dgDe(n){
    MAPA
    ------------------------------------------------------------
    Cuatro capas del IGN/IDEE por WMTS, que en la rejilla GoogleMapsCompatible Leaflet las
-   pide como teselas normales. El botón 🗺 abre un menú para elegirla; se recuerda la última.
+   pide como teselas normales. El botón «Capas» abre un menú para elegirla; se recuerda la última.
    Leaflet se descarga al arrancar; sin red, la app avisa (el mapa sin red no sirve).
    ============================================================ */
 const wmts=(url,capa,fmt)=>url+'?service=WMTS&request=GetTile&version=1.0.0&format='+fmt+
@@ -684,7 +771,7 @@ const CAPAS=[
   {nom:'LiDAR', url:wmts('https://wmts-mapa-lidar.idee.es/lidar','EL.GridCoverageDSM','image/png'), max:18,
    atr:'Mapa LiDAR © IGN · PNOA'},
   /* Los mapas en línea de RangerViewer que faltaban. Van al final para no mover los
-     índices que ya hay guardados (capa elegida y capas de «📥 Sin red»).
+     índices que ya hay guardados (capa elegida y capas de «Sin red»).
      · Ortofoto con etiquetas: la ortofoto y, encima, «Callejero para imagen» del IGN
        (IGNBaseOrto), nombres y carreteras sobre fondo transparente. «sobre» es esa
        segunda capa: ponCapa y «Sin red» las tratan como un único mapa.
@@ -737,7 +824,7 @@ function pintaNomCapa(){
   $('barraCapa').textContent='· '+(m ? m.nombre+' + '+CAPAS[iCapa].nom : CAPAS[iCapa].nom);
 }
 /* ---- Menú de capas ----
-   El botón 🗺 abre un menú con las capas base del IGN y los mapas importados de otras
+   El botón «Capas» abre un menú con las capas base del IGN y los mapas importados de otras
    aplicaciones (ver MAPAS DE OTRAS APLICACIONES), que van encima de la base. */
 function abreMenuCapa(){
   const m=$('menuCapa');
@@ -747,14 +834,14 @@ function abreMenuCapa(){
     (mapasOff.length ? '<button data-o=""'+(offAct?'':' class="sel"')+' role="menuitemradio"><span>Ninguno</span>'+(offAct?'':'✓')+'</button>' : '')+
     mapasOff.map(o=>'<button data-o="'+o.id+'"'+(o.id===offAct?' class="sel"':'')+' role="menuitemradio"><span>'+escH(o.nombre)+
       '</span><small>z'+o.zmin+'–'+o.zmax+'</small>'+(o.id===offAct?'✓':'')+'</button>').join('')+
-    '<button class="imp" data-imp="1"><span>📂 Importar mapa…</span></button>'+
+    '<button class="imp" data-imp="1"><span>Importar mapa…</span></button>'+
     /* Capas superpuestas, como en RangerViewer: casillas que se encienden a la vez, sin
        cerrar el menú. Tocar el mapa con alguna encendida abre su ficha. */
     '<h4>Capas superpuestas</h4>'+
     '<button data-sup="sigpac" role="menuitemcheckbox" aria-checked="'+scOn.recinto+'"'+(scOn.recinto?' class="sel"':'')+'>'+
-      '<span>🌾 Recintos SIGPAC</span><small>z16+</small>'+(scOn.recinto?'✓':'')+'</button>'+
+      '<span>Recintos SIGPAC</span><small>z16+</small>'+(scOn.recinto?'✓':'')+'</button>'+
     '<button data-sup="mfe" role="menuitemcheckbox" aria-checked="'+mfeOn+'"'+(mfeOn?' class="sel"':'')+'>'+
-      '<span>🌲 Mapa Forestal · Forest Explorer</span><small>z13+</small>'+(mfeOn?'✓':'')+'</button>'+
+      '<span>Mapa Forestal · Forest Explorer</span><small>z13+</small>'+(mfeOn?'✓':'')+'</button>'+
     '<div class="menuNota">Toca el mapa para ver la ficha de la tesela y abrir ese punto en Forest Explorer (parcelas IFN).</div>';
   m.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     if(b.dataset.sup){
@@ -780,8 +867,6 @@ async function abreMapa(){
   /* En horizontal, al abrir un panel el mapa se estrecha a 2/3 (CSS): Leaflet solo mira la
      ventana, así que se le avisa cuando cambia el tamaño de su caja. */
   if('ResizeObserver' in window) new ResizeObserver(()=>mapa.invalidateSize({pan:false})).observe($('mapa'));
-  mapa.on('zoomend',()=>pintaRadar());
-  mapa.on('dragstart',pausaSeguir);
   mapa.on('click',clicMapa);
   mapa.on('moveend',pintaRedCalc);
   aplicaSigpacMapa();
@@ -791,7 +876,6 @@ async function abreMapa(){
   pintaDibujos();
   pintaEstudio();
   pintaCampoMapa();
-  if(radarOn) arrancaRadar();
   /* Se abre donde se trabajó la última vez: la parcela del estudio o, si no, los dibujos */
   const b = est().elegidas.length ? L.geoJSON({type:'MultiPolygon',coordinates:polisUnion()}).getBounds()
           : (dibujosSigpac && dibujosSigpac.getLayers().length) ? dibujosSigpac.getBounds() : null;
@@ -801,8 +885,6 @@ $('btnCapa').onclick=()=>{ $('menuCapa').classList.contains('oculto') ? abreMenu
 let marcaYo=null;
 $('btnMiPos').onclick=()=>{
   if(!mapa || !navigator.geolocation) return;
-  /* Con el radar, la posición ya se conoce: se vuelve a ella y se reanuda el seguimiento */
-  if(radarOn && radarPos){ radarPausa=0; mapa.closePopup(); mapa.setView(radarPos.ll, Math.max(mapa.getZoom(),17)); return; }
   navigator.geolocation.getCurrentPosition(p=>{
     const ll=[p.coords.latitude,p.coords.longitude];
     if(marcaYo) mapa.removeLayer(marcaYo);
@@ -814,239 +896,11 @@ $('btnMiPos').onclick=()=>{
 };
 
 /* ============================================================
-   RADAR (como el de RangerViewer)
-   ------------------------------------------------------------
-   Un círculo centrado en la posición del GPS y una línea que va de ese punto al borde y
-   gira 360° en el sentido de las agujas del reloj, dejando una estela. El radio se elige
-   entre 8 y 18 m o se escribe a mano (✎).
-   El círculo es un L.circle, en metros reales. La línea es un SVG que gira por CSS (no
-   gasta batería redibujando el mapa en cada fotograma); su tamaño en píxeles se recalcula
-   al cambiar el zoom para que llegue justo al círculo.
-   ============================================================ */
-const RADAR_D=[8,18];
-const CLAVE_RADAR='inventario_radar_v1', CLAVE_RADIO='inventario_radar_radio_v1';
-let radarOn=false, radarR=18, radarWatch=null, radarGrupo=null, radarPos=null, radarPrimero=true;
-let radarCirc=null, radarBarr=null, radarEt=null, radarCentro=null;
-try{
-  radarOn=localStorage.getItem(CLAVE_RADAR)==='1';
-  radarR=parseFloat(localStorage.getItem(CLAVE_RADIO))||18;
-}catch(e){}
-
-/* Metros por píxel en la latitud dada (proyección web Mercator de Leaflet) */
-const mPorPx=lat=>156543.03392*Math.cos(lat*Math.PI/180)/Math.pow(2,mapa.getZoom());
-
-/* Rosa, barrido y etiqueta de grados, todo centrado en la posición. La rosa (marcas cada
-   10°, más largas cada 30° y en los cardinales, y N 0° · E 90° · S 180° · O 270°) no gira;
-   el barrido sí, y la etiqueta va en la punta de la línea diciendo su rumbo. Con el radar
-   muy pequeño en pantalla se quitan los textos, que taparían el círculo. */
-const RADAR_CARD=[['N',0],['E',90],['S',180],['O',270]];
-function htmlRadar(px){
-  const c=px, d=2*px, conTexto=px>=45;
-  let rosa='';
-  for(let g=0; g<360; g+=10){
-    if(px<25 && g%90) continue;
-    const largo=g%90===0?14:g%30===0?9:5, a=g*Math.PI/180, s=Math.sin(a), k=-Math.cos(a);
-    const xy=(c+px*s)+'" y1="'+(c+px*k)+'" x2="'+(c+(px-largo)*s)+'" y2="'+(c+(px-largo)*k);
-    rosa+='<line x1="'+xy+'" stroke="#000" stroke-opacity=".6" stroke-width="4"/>'+
-          '<line x1="'+xy+'" stroke="#7dffa8" stroke-width="'+(g%90?1.6:2.4)+'"/>';
-  }
-  if(conTexto) RADAR_CARD.forEach(([n,g])=>{
-    const x=g===90?c+px+6:g===270?c-px-6:c, y=g===0?c-px-8:g===180?c+px+17:c+4;
-    rosa+='<text x="'+x+'" y="'+y+'" text-anchor="'+(g===90?'start':g===270?'end':'middle')+'" '+
-      'font-family="system-ui,sans-serif" font-size="12.5" font-weight="800" fill="#fff" stroke="#000" '+
-      'stroke-width="3" paint-order="stroke">'+n+' '+g+'°</text>';
-  });
-  return '<div style="position:relative;width:0;height:0">'+
-    '<svg class="radarRosa" width="'+d+'" height="'+d+'" viewBox="0 0 '+d+' '+d+'" style="left:-'+c+'px;top:-'+c+'px">'+rosa+'</svg>'+
-    svgBarrido(px)+(conTexto?'<div class="radarGrado"></div>':'')+'</div>';
-}
-function svgBarrido(px){
-  const d=2*px, c=px;
-  /* Estela: 12 cuñas de 4° por detrás de la línea, cada vez más transparentes */
-  let cunas='';
-  for(let k=0;k<12;k++){
-    const a1=(-90-k*4)*Math.PI/180, a2=(-90-(k+1)*4)*Math.PI/180;
-    cunas+='<path d="M'+c+' '+c+' L'+(c+px*Math.cos(a1))+' '+(c+px*Math.sin(a1))+
-      ' A'+px+' '+px+' 0 0 0 '+(c+px*Math.cos(a2))+' '+(c+px*Math.sin(a2))+' Z" fill="#7dffa8" fill-opacity="'+
-      (0.38*(1-k/12)).toFixed(3)+'"/>';
-  }
-  return '<svg class="barrido" width="'+d+'" height="'+d+'" viewBox="0 0 '+d+' '+d+'" '+
-    'style="left:-'+c+'px;top:-'+c+'px;transform-origin:'+c+'px '+c+'px">'+cunas+
-    '<line x1="'+c+'" y1="'+c+'" x2="'+c+'" y2="0" stroke="#000" stroke-opacity=".5" stroke-width="5"/>'+
-    '<line x1="'+c+'" y1="'+c+'" x2="'+c+'" y2="0" stroke="#7dffa8" stroke-width="2.5"/></svg>';
-}
-function pintaRadar(){
-  if(!mapa) return;
-  if(!radarGrupo) radarGrupo=L.layerGroup().addTo(mapa);
-  if(!radarOn || !radarPos){ radarGrupo.clearLayers(); radarCirc=radarBarr=radarEt=radarCentro=null; return; }
-  const c=radarPos.ll;
-  const px=Math.max(4, radarR/mPorPx(c[0]));
-  if(!radarCirc){
-    radarCirc=L.circle(c,{radius:radarR, color:'#7dffa8', weight:2.5, fillColor:'#7dffa8', fillOpacity:.06, interactive:false}).addTo(radarGrupo);
-    radarBarr=L.marker(c,{interactive:false, icon:L.divIcon({className:'',iconSize:null,html:htmlRadar(px)})}).addTo(radarGrupo);
-    radarEt=L.marker(c,{interactive:false, icon:L.divIcon({className:'',iconSize:null,html:''})}).addTo(radarGrupo);
-    radarCentro=L.circleMarker(c,{radius:6, color:'#fff', weight:2, fillColor:'#1976d2', fillOpacity:1, interactive:false}).addTo(radarGrupo);
-  }else{
-    [radarCirc,radarBarr,radarEt,radarCentro].forEach(l=>l.setLatLng(c));
-    radarCirc.setRadius(radarR);
-  }
-  /* Se rehace el SVG solo si cambia su tamaño, para no reiniciar el giro a cada lectura del GPS */
-  if(radarBarr._px!==Math.round(px)){
-    radarBarr._px=Math.round(px);
-    radarBarr.setIcon(L.divIcon({className:'',iconSize:null,html:htmlRadar(px)}));
-  }
-  /* El radio va bajo el punto de la posición: arriba está el «N 0°» */
-  radarEt.setIcon(L.divIcon({className:'',iconSize:null,
-    html:'<div class="radarEt" style="margin-top:18px">'+num(radarR,radarR%1?1:0)+' m</div>'}));
-  arrancaGiro();
-}
-/* ---- Giro del barrido ----
-   Un solo bucle de animación: gira la línea y lleva la etiqueta de grados a su punta
-   (0° al norte, en el sentido de las agujas del reloj, como un rumbo). Se para solo al
-   apagar el radar, y el navegador lo detiene con la pantalla apagada o la app de fondo. */
-/* La línea se puede parar (⏸, junto a los radios) para leer un rumbo con calma o apuntar
-   a un árbol: se queda quieta en el ángulo en que estaba y ▶ la reanuda desde ahí. El
-   ángulo se acumula fotograma a fotograma, no sale del reloj, para que no dé un salto al
-   reanudar. La pausa se recuerda. */
-const CLAVE_GIRO='inventario_radar_giro_v1';
-let radarRaf=null, radarAng=0, radarT0=null, radarParado=false;
-try{ radarParado=localStorage.getItem(CLAVE_GIRO)==='0'; }catch(e){}
-const radarLento=matchMedia('(prefers-reduced-motion: reduce)');
-function radarGira(t){
-  radarRaf=null;
-  if(!radarOn || !radarBarr) return;
-  /* Con la app de fondo el navegador para los fotogramas: el salto no cuenta */
-  const dt=radarT0==null ? 0 : Math.min(t-radarT0, 100);
-  radarT0=t;
-  if(!radarParado) radarAng=(radarAng+dt/(radarLento.matches?16000:8000)*360)%360;
-  const el=radarBarr.getElement();
-  if(el){
-    const a=radarAng;
-    const sw=el.querySelector('.barrido');
-    if(sw) sw.style.transform='rotate('+a.toFixed(1)+'deg)';
-    const et=el.querySelector('.radarGrado');
-    if(et){
-      const px=radarBarr._px, R=px>=90?px-26:px+16, r=a*Math.PI/180;
-      et.style.left=(R*Math.sin(r)).toFixed(1)+'px'; et.style.top=(-R*Math.cos(r)).toFixed(1)+'px';
-      const g=Math.round(a)%360;
-      if(et._g!==g){ et._g=g; et.textContent=g+'°'; }
-    }
-  }
-  /* Parada, basta con un fotograma para dejarla en su sitio (p. ej. tras rehacer el SVG
-     al cambiar el zoom): no se gasta batería repintando lo mismo */
-  if(radarParado){ radarT0=null; return; }
-  radarRaf=requestAnimationFrame(radarGira);
-}
-function arrancaGiro(){ if(radarRaf==null && radarOn && radarBarr) radarRaf=requestAnimationFrame(radarGira); }
-function pintaBtnGiro(){
-  const b=$('radarGiroBtn');
-  b.textContent=radarParado?'▶':'⏸';
-  b.classList.toggle('parado',radarParado);
-  b.setAttribute('aria-pressed',radarParado);
-  b.setAttribute('aria-label',radarParado?'Reanudar el giro de la línea del radar':'Pausar el giro de la línea del radar');
-}
-$('radarGiroBtn').onclick=()=>{
-  radarParado=!radarParado;
-  try{ localStorage.setItem(CLAVE_GIRO, radarParado?'0':'1'); }catch(e){}
-  pintaBtnGiro();
-  radarT0=null; arrancaGiro();
-  if(mapa) avisoMapa(radarParado ? '⏸ Línea del radar parada en '+Math.round(radarAng)%360+'°' : '▶ La línea del radar vuelve a girar');
-};
-pintaBtnGiro();
-function pintaRadios(){
-  $('radarRadios').classList.toggle('oculto',!radarOn);
-  $('radarRadios').querySelectorAll('button[data-r]').forEach(b=>{
-    const r=b.dataset.r;
-    b.classList.toggle('sel', r==='otro' ? !RADAR_D.includes(radarR) : +r===radarR);
-    if(r==='otro') b.textContent = RADAR_D.includes(radarR) ? '✎' : num(radarR,radarR%1?1:0);
-  });
-}
-function ponRadio(r){
-  radarR=r;
-  try{ localStorage.setItem(CLAVE_RADIO, String(r)); }catch(e){}
-  pintaRadios(); pintaRadar();
-  /* Que el círculo entero quepa en pantalla */
-  if(radarPos) mapa.fitBounds(L.latLng(radarPos.ll).toBounds(2*r*1.25),{maxZoom:20});
-}
-$('radarRadios').querySelectorAll('button[data-r]').forEach(b=>b.onclick=()=>{
-  if(b.dataset.r!=='otro'){ ponRadio(+b.dataset.r); return; }
-  const v=prompt('Radio del radar en metros:', num(radarR,radarR%1?1:0));
-  if(v==null) return;
-  const r=parseFloat(v.replace(',','.'));
-  if(!(r>0 && r<=500)){ alert('Escribe un radio entre 0 y 500 m.'); return; }
-  ponRadio(r);
-});
-
-/* ---- El mapa sigue la posición ----
-   Con el radar encendido, cada lectura del GPS centra el mapa en ti: al andar, el radar
-   va contigo sin pulsar «Mi posición», siempre centrado en ti. Arrastrar o tocar el mapa
-   (contar pies, elegir parcelas…) solo lo deja quieto 10 s desde el último toque, y con
-   una ficha abierta tampoco se mueve; luego vuelve solo a tu posición. «Mi posición» lo
-   reanuda ya.
-   Para que salga enseguida desde donde estás y no desde la última vista del mapa, al
-   encenderlo se pide además una posición rápida (la última conocida, si es reciente)
-   mientras llega la buena del GPS. Y como Safari y Chrome cortan el GPS con la app de
-   fondo, al volver a ella se rearranca la lectura y se vuelve a centrar. */
-const RADAR_PAUSA=10000;
-let radarPausa=0, radarErrAvisado=false;
-function pausaSeguir(){ radarPausa=Date.now(); }
-function sigueRadar(){
-  if(!mapa || !radarPos || Date.now()-radarPausa<RADAR_PAUSA) return;
-  if(mapa._popup && mapa.hasLayer(mapa._popup)) return;
-  /* Lejos (más de media pantalla) se salta sin animación: un paneo largo se ve como un tirón */
-  const lejos=mapa.latLngToContainerPoint(radarPos.ll).distanceTo(mapa.getSize().divideBy(2))>mapa.getSize().y/2;
-  mapa.panTo(radarPos.ll, lejos ? {animate:false} : {animate:true, duration:.6});
-}
-function radarLectura(p){
-  if(!radarOn) return;
-  radarPos={ll:[p.coords.latitude,p.coords.longitude], prec:p.coords.accuracy};
-  radarErrAvisado=false;
-  if(marcaYo){ mapa.removeLayer(marcaYo); marcaYo=null; }   // el radar ya marca la posición
-  if(radarPrimero){ radarPrimero=false; mapa.closePopup(); mapa.fitBounds(L.latLng(radarPos.ll).toBounds(2*radarR*1.25),{maxZoom:20}); }
-  else sigueRadar();
-  pintaRadar();
-}
-/* encuadra=false al volver de fondo: se centra en ti sin cambiar el zoom que tenías */
-function arrancaRadar(encuadra=true){
-  if(!navigator.geolocation || radarWatch!=null || !mapa) return;
-  radarPrimero=encuadra; radarPausa=0;
-  navigator.geolocation.getCurrentPosition(p=>{ if(radarPrimero) radarLectura(p); }, ()=>{},
-    {enableHighAccuracy:false, maximumAge:120000, timeout:8000});
-  radarWatch=navigator.geolocation.watchPosition(radarLectura, err=>{
-    /* Un aviso, no uno por lectura fallida: bajo arbolado el GPS falla a menudo */
-    if(!radarErrAvisado){ radarErrAvisado=true; alert('Radar: no se pudo obtener la posición ('+err.message+'). Sigue intentándolo.'); }
-  },
-  {enableHighAccuracy:true, maximumAge:1000, timeout:20000});
-}
-function paraRadar(){
-  if(radarWatch!=null) navigator.geolocation.clearWatch(radarWatch);
-  radarWatch=null; radarPos=null;
-  pintaRadar();
-}
-document.addEventListener('visibilitychange',()=>{
-  if(document.hidden || !radarOn || !mapa) return;
-  if(radarWatch!=null){ navigator.geolocation.clearWatch(radarWatch); radarWatch=null; }
-  arrancaRadar(false);
-});
-function pintaBtnRadar(){
-  $('btnRadar').querySelector('.et').textContent = radarOn ? 'Radar: sí' : 'Radar';
-  $('btnRadar').classList.toggle('activo',radarOn);
-  pintaRadios();
-}
-$('btnRadar').onclick=()=>{
-  radarOn=!radarOn;
-  try{ localStorage.setItem(CLAVE_RADAR, radarOn?'1':'0'); }catch(e){}
-  pintaBtnRadar();
-  if(radarOn) arrancaRadar(); else paraRadar();
-};
-pintaBtnRadar();
-
-/* ============================================================
    RECINTOS SIGPAC SUPERPUESTOS
    ------------------------------------------------------------
    El WMS oficial del FEGA (sigpac-hubcloud.es), transparente, encima de la capa base que
    se tenga puesta: así se ven los linderos de los recintos sobre la ortofoto, el LiDAR o
-   el topográfico. Solo los recintos: el botón 🌾 SIGPAC los enciende y apaga, y se recuerda.
+   el topográfico. Solo los recintos: el botón SIGPAC los enciende y apaga, y se recuerda.
    Por debajo del zoom 16 no se piden: el servidor del FEGA las devuelve vacías a esas
    escalas (miles de recintos por tesela).
    Con Recintos encendido, tocar el mapa consulta ese punto y abre la ficha del recinto.
@@ -1059,7 +913,7 @@ const SIGPAC_RECINTOS={capas:'AU.Sigpac:recinto', atr:'Recintos SIGPAC © FEGA'}
    teléfono, con o sin red. Se sirve como blob URL; esas URL no se liberan solas, así que se
    lleva una cola y se sueltan las más antiguas por encima de un tope muy superior a las
    teselas que Leaflet tiene a la vez (nunca se suelta una en uso). Si algo falla, se carga
-   la imagen de la forma normal. La caché es la misma de «📥 Sin red» (C_TESELAS). */
+   la imagen de la forma normal. La caché es la misma de «Sin red» (C_TESELAS). */
 const TESELA_URLS_MAX=900, teselaUrls=[];
 function teselaBlobUrl(blob){
   const u=URL.createObjectURL(blob);
@@ -1099,7 +953,7 @@ function claseCapaSigpac(){
 }
 const CLAVE_SC='inventario_sigpac_capas_v1', SC_ZMIN=16, SC_ZMAX=18;
 /* Solo los recintos: un botón que los enciende y apaga. scCapas se queda como objeto
-   ({recinto: capa}) porque «📥 Sin red» descarga las capas SIGPAC que haya encendidas. */
+   ({recinto: capa}) porque «Sin red» descarga las capas SIGPAC que haya encendidas. */
 let scOn={recinto:false}, scCapas={};
 try{ scOn.recinto=!!JSON.parse(localStorage.getItem(CLAVE_SC)||'{}').recinto; }catch(e){}
 
@@ -1115,8 +969,8 @@ function vigilaTeselasSigpac(capa){
     if(++fallos<SC_FALLOS_AVISO || Date.now()-ultimo<SC_AVISO_CADA || capa!==scCapas.recinto) return;
     ultimo=Date.now();
     avisoMapa(navigator.onLine===false
-      ? '🌾 Sin red: los recintos SIGPAC de esta zona no están guardados para «Sin red»'
-      : '🌾 El servidor SIGPAC del FEGA no responde: no se pueden mostrar los recintos ahora. '+
+      ? 'Sin red: los recintos SIGPAC de esta zona no están guardados para «Sin red»'
+      : 'El servidor SIGPAC del FEGA no responde: no se pueden mostrar los recintos ahora. '+
         'Puedes tocar el mapa y usar «Dibujar recinto/parcela».', 7000);
   });
 }
@@ -1174,7 +1028,7 @@ function fichaDibujo(d){
   const el=document.createElement('div');
   el.innerHTML='<b>'+d.titulo+'</b>'+(d.mun?'<br>'+escH(d.mun):'')+'<br>Superficie <b>'+num(d.sup,4)+' ha</b>'+
     (d.per!=null?('<br>Perímetro '+num(d.per,0)+' m'):'')+
-    '<div class="popBot"><button class="quita">✖ Quitar dibujos</button></div>';
+    '<div class="popBot"><button class="quita">Quitar dibujos</button></div>';
   el.querySelector('.quita').onclick=quitaDibujos;
   return el;
 }
@@ -1210,8 +1064,8 @@ function ponDibujoSigpac(tipo, s, feats){
   const ref=esRec ? refSigpac(s) : [s.provincia,s.municipio,s.poligono,s.parcela].join(':');
   const d={
     tipo, ref, sup, per, hora:new Date().toISOString(),
-    titulo: esRec ? '🌾 Recinto '+ref
-      : '🌾 Parcela '+ref+' · '+feats.length+' recinto'+(feats.length===1?'':'s'),
+    titulo: esRec ? 'Recinto '+ref
+      : 'Parcela '+ref+' · '+feats.length+' recinto'+(feats.length===1?'':'s'),
     gj:{type:'FeatureCollection', features:feats.map(f=>({type:'Feature',
       properties:{recinto:f.properties.recinto, superficie:f.properties.superficie, uso:f.properties.uso_sigpac},
       geometry:{type:f.geometry.type, coordinates:redondea(f.geometry.coordinates)}}))}
@@ -1253,7 +1107,7 @@ async function tocaMapaSigpac(e){
   if(mfeOn){ const d=document.createElement('div'); d.className='mfeFicha'; caja.appendChild(d); tareas.push(fichaMfe(e.latlng,d)); }
   const pie=document.createElement('div'); pie.className='popBot';
   const urlFe=forestExplorerUrl(e.latlng.lat, e.latlng.lng, mapa.getZoom());
-  pie.innerHTML='<button class="fe">🌲 Ver este punto en Forest Explorer (parcelas IFN) ↗</button>';
+  pie.innerHTML='<button class="fe">Ver este punto en Forest Explorer (parcelas IFN) ↗</button>';
   pie.firstChild.onclick=()=>abrirEnForestExplorer(urlFe);
   caja.appendChild(pie);
   pop.update();
@@ -1266,14 +1120,14 @@ async function fichaSigpac(e, pop, caja){
     const s=await consultaSigpac(+e.latlng.lat.toFixed(6), +e.latlng.lng.toFixed(6));
     if(!s){ caja.textContent='Aquí no hay recinto SIGPAC.'; return; }
     const d=caja;
-    d.innerHTML='<b>🌾 '+refSigpac(s)+'</b><br>'+(s.municipioNom?(s.municipioNom+'<br>'):'')+
+    d.innerHTML='<b>'+refSigpac(s)+'</b><br>'+(s.municipioNom?(s.municipioNom+'<br>'):'')+
       'Pol. '+s.poligono+' · Parc. '+s.parcela+' · Rec. '+s.recinto+
       (s.uso?('<br>'+s.uso+(USOS[s.uso]?(' — '+USOS[s.uso]):'')):'')+
       (s.superficie!=null?('<br>'+num(s.superficie,2)+' ha'):'')+
       (s.pendiente!=null?(' · pte '+s.pendiente+' %'):'')+
-      '<div class="popBot"><button data-t="recinto">✏️ Dibujar recinto</button>'+
-      '<button data-t="parcela">✏️ Dibujar parcela</button>'+
-      ((estado.dibujos||[]).length ? '<button class="quita">✖ Quitar dibujos</button>' : '')+'</div>';
+      '<div class="popBot"><button data-t="recinto">Dibujar recinto</button>'+
+      '<button data-t="parcela">Dibujar parcela</button>'+
+      ((estado.dibujos||[]).length ? '<button class="quita">Quitar dibujos</button>' : '')+'</div>';
     d.querySelectorAll('button[data-t]').forEach(b=>b.onclick=()=>dibujaSigpac(b.dataset.t, s, e.latlng, pop));
     const q=d.querySelector('.quita'); if(q) q.onclick=quitaDibujos;
   }catch(err){
@@ -1288,7 +1142,7 @@ aplicaSigpacMapa();
    El MFE25 (base del IFN4) del Banco de Datos de la Naturaleza, la misma cartografía que
    colorea Forest Explorer, como WMS oficial y transparente encima de la capa base. El
    servidor solo dibuja a escala 1:50.000 o mayor, así que por debajo del zoom 13 no se
-   pide. Se enciende desde el menú 🗺 (Capas superpuestas) y se recuerda.
+   pide. Se enciende desde el menú (Capas superpuestas) y se recuerda.
    Con ella encendida, tocar el mapa abre la ficha de la tesela (GetFeatureInfo en JSON):
    especies, ocupación, estado de masa, FCC, modelo de combustible… y el enlace a Forest
    Explorer (parcelas IFN) en ese punto.
@@ -1313,7 +1167,7 @@ function ponMfe(on){
   try{ localStorage.setItem(CLAVE_MFE, on?'1':'0'); }catch(e){}
   aplicaMfe();
   if(on && mapa && mapa.getZoom()<MFE_ZMIN) avisoMapa('Mapa Forestal: acerca el mapa (zoom '+MFE_ZMIN+' o más) para verlo');
-  else avisoMapa(on ? '🌲 Mapa Forestal activado · toca el mapa para consultar' : 'Mapa Forestal desactivado');
+  else avisoMapa(on ? 'Mapa Forestal activado · toca el mapa para consultar' : 'Mapa Forestal desactivado');
   if(!$('panelRed').classList.contains('oculto')){ pintaRedCapas(); pintaRedCalc(); }
 }
 let avisoT=null;
@@ -1337,7 +1191,7 @@ function abrirEnForestExplorer(url){
 /* Ficha de la tesela del Mapa Forestal en el punto tocado. La petición se arma a mano en
    EPSG:3857, con un recuadro de 101×101 px centrado en el punto a la escala actual. */
 async function fichaMfe(ll, caja){
-  caja.innerHTML='<b>🌲 Mapa Forestal de España</b><br>Consultando…';
+  caja.innerHTML='<b>Mapa Forestal de España</b><br>Consultando…';
   const z=mapa.getZoom(), p=L.CRS.EPSG3857.project(ll), m=156543.03392/Math.pow(2,z)*50;
   const q=new URLSearchParams({SERVICE:'WMS', VERSION:'1.1.1', REQUEST:'GetFeatureInfo', LAYERS:MFE_CAPA,
     QUERY_LAYERS:MFE_CAPA, STYLES:'', SRS:'EPSG:3857', BBOX:[p.x-m,p.y-m,p.x+m,p.y+m].join(','),
@@ -1373,9 +1227,9 @@ async function fichaMfe(ll, caja){
         '</table>';
     }
   }catch(err){
-    html='⚠️ No se pudo consultar el Mapa Forestal ('+escH(err.message)+'). El enlace a Forest Explorer sí funciona.';
+    html='No se pudo consultar el Mapa Forestal ('+escH(err.message)+'). El enlace a Forest Explorer sí funciona.';
   }
-  caja.innerHTML='<b>🌲 Mapa Forestal de España</b><br>'+html;
+  caja.innerHTML='<b>Mapa Forestal de España</b><br>'+html;
 }
 
 /* ============================================================
@@ -1503,7 +1357,7 @@ async function buscaSigpac(){
       .concat((busCfg.hist||[]).filter(h=>refBus(h.s)!==refBus(s))).slice(0,BUS_HIST);
     guardaBusCfg(); pintaBusHist();
     const d=ponDibujoSigpac(tipo, s, feats);
-    busMsg('<span class="tag">dibujada</span> <b>'+escH(d.titulo.replace('🌾 ',''))+'</b><br>'+escH(nomT)+' · '+num(d.sup,4)+' ha');
+    busMsg('<span class="tag">dibujada</span> <b>'+escH(d.titulo.replace(/^[^\p{L}]+\s/u,''))+'</b><br>'+escH(nomT)+' · '+num(d.sup,4)+' ha');
     /* En el móvil el panel tapa el mapa: se cierra para ver lo encontrado */
     if(!$('lateral')) $('panelBus').classList.add('oculto');
   }catch(err){
@@ -1620,7 +1474,7 @@ function est(){
   if(!estado.estudio) estado.estudio={elegidas:[], pies:[], fuente:'ambas', fcc:null, pctMasa:0, diam:null, msg:''};
   return estado.estudio;
 }
-let modoArb=null;              // null | 'elegir' | 'contar' | 'dibujar'
+let modoArb=null;              // null | 'elegir' | 'contar' | 'dibujar' | 'clase' | 'copas' (parcela de campo)
 let capaArb=null, capaPies=null, rendPies=null, marcasPies=[];
 let trazo=[], capaTrazo=null, detectando=false;
 
@@ -1632,6 +1486,7 @@ function ponEstado(html){ est().msg=html; $('arbEstado').innerHTML=html; pintaTi
 
 function pintaArb(){
   const e=est(), a=areaM2(), hay=e.elegidas.length>0;
+  $('arbResCaja').classList.toggle('oculto', !e.pies.length);
   $('arbCuenta').textContent = num(e.pies.length,0);
   $('arbSup').textContent    = a>0 ? num(a/10000,4) : '—';
   $('arbDens').textContent   = (a>0 && e.pies.length) ? num(densidadArb(),1) : '—';
@@ -1646,8 +1501,8 @@ function pintaArb(){
   $('arbCompartirBtn').disabled = !hay;
   $('arbClasesBtn').disabled    = !e.pies.length;
   $('arbKmlBtn').disabled       = !hay || !e.pies.some(pp=>pp[3]!=null);
-  if(!detectando) $('arbIniciarBtn').textContent= modoArb==='contar' ? '▶️ Estudio en marcha…' : '▶️ Iniciar estudio';
-  $('arbParcelaBtn').textContent= modoArb==='elegir' ? '✅ Terminar de elegir' : '🎯 Elegir parcelas';
+  if(!detectando) $('arbIniciarBtn').textContent= modoArb==='contar' ? 'Estudio en marcha…' : 'Iniciar estudio';
+  $('arbParcelaBtn').textContent= modoArb==='elegir' ? 'Terminar de elegir' : 'Elegir parcelas';
   $('arbParcelaBtn').classList.toggle('on',modoArb==='elegir');
   $('arbDibujarBtn').classList.toggle('on',modoArb==='dibujar');
   $('arbFuente').value = e.fuente||'ambas';
@@ -1658,14 +1513,14 @@ function pintaArb(){
     num(a/10000,4)+' ha</b> ('+num(a,0)+' m²)<br>'+
     e.elegidas.map((x,i)=>(i+1)+'. '+escH(x.nombre)+' — '+num(x.area/10000,4)+' ha').join('<br>');
   $('arbEstado').innerHTML = e.msg || 'Elige primero la parcela.';
-  $('btnArb').classList.toggle('activo', hay || (!!modoArb && modoArb!=='clase'));
+  $('btnArb').classList.toggle('activo', hay || (!!modoArb && modoArb!=='clase' && modoArb!=='copas'));
   $('btnClases').classList.toggle('activo', modoArb==='clase');
   $('btnClases').classList.toggle('oculto', !e.pies.length && modoArb!=='clase');
   $('btnPies').classList.toggle('oculto', !hay);
   $('btnPies').classList.toggle('activo', modoArb==='contar');
-  $('btnPies').textContent = modoArb==='contar' ? '⏹️ Fin pies' : '➕ Pies';
+  $('btnPies').textContent = modoArb==='contar' ? 'Fin pies' : 'Pies';
   $('arbManoBtn').disabled = !hay || detectando;
-  $('arbManoBtn').textContent = modoArb==='contar' ? '⏹️ Terminar de añadir pies' : '➕ Añadir pies a mano';
+  $('arbManoBtn').textContent = modoArb==='contar' ? 'Terminar de añadir pies' : 'Añadir pies a mano';
   $('arbManoBtn').classList.toggle('on', modoArb==='contar');
   pintaClasesArb();
   pintaTira();
@@ -1708,31 +1563,35 @@ function pintaTira(){
   t.classList.remove('oculto');
   const e=est(); let txt='', bots='';
   if(modoArb==='elegir'){
-    txt='<b>🎯 Elige</b> · toca los polígonos ('+num(e.elegidas.length,0)+' elegid'+(e.elegidas.length===1?'a':'as')+
+    txt='<b>Elige</b> · toca los polígonos ('+num(e.elegidas.length,0)+' elegid'+(e.elegidas.length===1?'a':'as')+
       (e.elegidas.length?', '+num(areaM2()/10000,2)+' ha':'')+')';
-    bots='<button class="arbBt pri" data-a="finElegir">✅ Terminar</button>';
+    bots='<button class="arbBt pri" data-a="finElegir">Terminar</button>';
   }else if(modoArb==='dibujar'){
-    txt='<b>✏️ Dibuja</b> · toca los vértices ('+trazo.length+')';
-    bots='<button class="arbBt" data-a="quitaVertice"'+(trazo.length?'':' disabled')+'>↩️</button>'+
-         '<button class="arbBt pri" data-a="cierraDibujo"'+(trazo.length>=3?'':' disabled')+'>✅ Cerrar</button>'+
-         '<button class="arbBt" data-a="cancelaDibujo">✖</button>';
+    txt='<b>Dibuja</b> · toca los vértices ('+trazo.length+')';
+    bots='<button class="arbBt" data-a="quitaVertice"'+(trazo.length?'':' disabled')+'>Deshacer</button>'+
+         '<button class="arbBt pri" data-a="cierraDibujo"'+(trazo.length>=3?'':' disabled')+'>Cerrar</button>'+
+         '<button class="arbBt" data-a="cancelaDibujo">Cancelar</button>';
   }else if(modoArb==='clase'){
     const n=e.pies.filter(pp=>pp[3]!=null).length;
-    txt='<b>📏 Clases</b> · toca un punto del estudio · <b>'+n+'</b> de '+num(e.pies.length,0)+' con clase';
-    bots='<button class="arbBt pri" data-a="finClases">✅ Terminar</button>';
+    txt='<b>Clases</b> · toca un punto del estudio · <b>'+n+'</b> de '+num(e.pies.length,0)+' con clase';
+    bots='<button class="arbBt pri" data-a="finClases">Terminar</button>';
+  }else if(modoArb==='copas'){
+    const cs=campo().act.copas;
+    txt='<b>'+copasTxt(cs.length)+'</b> · <b>'+copasCon(cs)+'</b> con clase · toca una para sus datos, o un hueco para añadir';
+    bots='<button class="arbBt pri" data-a="finCopas">Terminar</button>';
   }else if(modoArb==='contar'){
-    txt='<b>🌳 '+num(e.pies.length,0)+'</b> árbol'+(e.pies.length===1?'':'es')+
+    txt='<b>'+num(e.pies.length,0)+'</b> árbol'+(e.pies.length===1?'':'es')+
       (e.pies.length?' · <b>'+num(densidadArb(),1)+'</b> árb/ha':' · toca cada pie');
-    bots='<button class="arbBt" data-a="deshacer"'+(e.pies.length?'':' disabled')+'>↩️</button>'+
-         '<button class="arbBt" data-a="empiezaClases"'+(e.pies.length?'':' disabled')+'>📏</button>'+
-         '<button class="arbBt pri" data-a="finalizar">⏹️ Fin</button>';
+    bots='<button class="arbBt" data-a="deshacer"'+(e.pies.length?'':' disabled')+'>Deshacer</button>'+
+         '<button class="arbBt" data-a="empiezaClases"'+(e.pies.length?'':' disabled')+'>Clases</button>'+
+         '<button class="arbBt pri" data-a="finalizar">Fin</button>';
   }
   $('tiraTxt').innerHTML=txt; $('tiraBots').innerHTML=bots;
 }
-$('tiraTxt').onclick=abrePanelArb;
+$('tiraTxt').onclick=()=>modoArb==='copas' ? abrePanelCampo() : abrePanelArb();
 $('tiraBots').onclick=ev=>{
   const b=ev.target.closest('button[data-a]'); if(!b||b.disabled) return;
-  ({finElegir, quitaVertice, cierraDibujo, cancelaDibujo, deshacer:deshacerPie, finalizar:finalizarArb, finClases, empiezaClases})[b.dataset.a]();
+  ({finElegir, quitaVertice, cierraDibujo, cancelaDibujo, deshacer:deshacerPie, finalizar:finalizarArb, finClases, empiezaClases, finCopas})[b.dataset.a]();
 };
 $('btnArb').onclick=()=>{ $('panelArb').classList.contains('oculto') ? abrePanelArb() : pliegaPanelArb(); };
 $('arbCerrar').onclick=pliegaPanelArb;
@@ -1742,12 +1601,13 @@ function clicMapa(e){
   $('panelRed').classList.add('oculto');           // tocar el mapa cierra el panel «Sin red»,
   $('panelBus').classList.add('oculto');           // el de buscar
   $('panelCampo').classList.add('oculto');         // el de las parcelas de campo
+  $('panelMas').classList.add('oculto');
   cierraMenuCapa();                                // y el menú de capas
-  pausaSeguir();                                   // y deja el mapa quieto un rato (ver sigueRadar)
   if(modoArb==='elegir') return tomarParcela([e.latlng.lng,e.latlng.lat]);
   if(modoArb==='contar') return anadirPie(e.latlng);
   if(modoArb==='dibujar') return anadeVertice(e.latlng);
   if(modoArb==='clase') return tocaClase(e.latlng);
+  if(modoArb==='copas') return tocaCopa(e.latlng);
   tocaMapaSigpac(e);
 }
 function saleDeModo(){
@@ -1763,7 +1623,7 @@ function pedirParcela(){
   const hay=(estado.dibujos||[]).length;
   ponEstado(hay
     ? '<span class="tag">elige</span> Toca dentro de cada polígono que quieras estudiar (otro toque sobre uno elegido lo quita). Pulsa «Terminar» para acabar.'
-    : '<span class="tag err">no hay polígonos</span> Todavía no hay ninguno en el mapa. Dibuja uno con «✏️ Dibujar a mano», o dibuja un recinto o una parcela SIGPAC: enciende 🌾 SIGPAC, toca el mapa y pulsa «Dibujar recinto» o «Dibujar parcela».');
+    : '<span class="tag err">no hay polígonos</span> Todavía no hay ninguno en el mapa. Dibuja uno con «Dibujar a mano», o dibuja un recinto o una parcela SIGPAC: enciende SIGPAC, toca el mapa y pulsa «Dibujar recinto» o «Dibujar parcela».');
   if(hay) pliegaPanelArb(); else pintaArb();
 }
 function finElegir(){
@@ -1794,7 +1654,7 @@ function anadeParcela(d){
       '», ya elegido: su superficie se contaría dos veces. Quita antes el otro si prefieres este.');
     return false;
   }
-  const nombre=String(d.titulo||'Parcela').replace(/^\S+\s/,'').trim();   // sin el emoji del rótulo
+  const nombre=String(d.titulo||'Parcela').replace(/^[^\p{L}]+\s/u,'').trim();   // los rótulos antiguos llevaban un emoji
   e.elegidas.push({clave, nombre, polis, area:areaPolis(polis), ficha:fichaDeDibujo(d)});
   recomponer();
   ponEstado('<span class="tag">añadida</span> '+escH(nombre)+'. Llevas <b>'+num(e.elegidas.length,0)+
@@ -1859,7 +1719,7 @@ function cierraDibujo(){
   const n=(estado.dibujos||[]).filter(x=>x.tipo==='mano').length+1;
   const polis=[[anillo]];
   const d={tipo:'mano', ref:'m'+Date.now(), hora:new Date().toISOString(),
-    titulo:'✏️ Polígono '+n, sup:areaPolis(polis)/10000, per:perimetro(anillo),
+    titulo:'Polígono '+n, sup:areaPolis(polis)/10000, per:perimetro(anillo),
     gj:{type:'FeatureCollection', features:[{type:'Feature', properties:{}, geometry:{type:'Polygon', coordinates:[anillo]}}]}};
   estado.dibujos=(estado.dibujos||[]); estado.dibujos.push(d);
   trazo=[]; capaTrazo.clearLayers();
@@ -1870,7 +1730,7 @@ function cierraDibujo(){
 }
 
 /* ---- Contar a mano ---- */
-/* «➕ Pies»: entra directamente a marcar árboles, SIN pasar por la detección de copas
+/* «Pies»: entra directamente a marcar árboles, SIN pasar por la detección de copas
    (que es lo que hace «Iniciar estudio»). Lo que ya hubiera —detectado, a mano, con
    clase— se conserva y los nuevos se suman. Un pie a mano es solo un punto: no tiene copa,
    así que no cambia la FCC ni el Ø de copa, que salen de la detección. Otra pulsación
@@ -1891,7 +1751,7 @@ function pieAMano(){
   const b=L.geoJSON({type:'MultiPolygon',coordinates:polisUnion()}).getBounds();
   if(!mapa.getBounds().intersects(b)) mapa.fitBounds(b,{padding:[30,30], maxZoom:19});
   pliegaPanelArb();
-  pintaArb();                                      // «➕ Pies» pasa a «⏹️ Fin pies»
+  pintaArb();                                      // «Pies» pasa a «Fin pies»
 }
 /* Iniciar el estudio SIEMPRE pasa por la detección de copas: se arranca con los pies que
    reconoce y se repasa a mano (añadir los fundidos, «Deshacer» los falsos).
@@ -2229,7 +2089,7 @@ async function detectarArb(btn){
     for(let i=0;i<e.elegidas.length;i++){
       const x=e.elegidas[i];
       const pre=varias?('Parcela '+(i+1)+' de '+e.elegidas.length+' ('+escH(x.nombre)+') · '):'';
-      const aviso=t=>{ btn.textContent='⏳ '+t; ponEstado('<span class="tag">analizando</span> '+pre+t); };
+      const aviso=t=>{ btn.textContent=''+t; ponEstado('<span class="tag">analizando</span> '+pre+t); };
       const r=await analiza(x.polis, fuente, cfg, aviso);
       if(r.error){
         ponEstado((varias?'<b>'+escH(x.nombre)+'</b>: ':'')+r.error+
@@ -2310,7 +2170,7 @@ async function detectarArb(btn){
    DISTRIBUCIÓN DE LOS ÁRBOLES CONTADOS POR CLASE DIAMÉTRICA
    ------------------------------------------------------------
    El estudio da el número de árboles de la parcela (detección + repaso). A algunos de esos
-   pies se les pone su clase diamétrica con «📏 Clases»; son la muestra que representa la
+   pies se les pone su clase diamétrica con «Clases»; son la muestra que representa la
    masa. Los árboles contados se reparten con la proporción de cada clase en esa muestra:
        pies de la clase i = árboles contados × (pies con clase i ÷ pies con clase)
    redondeando por mayores restos para que la suma sea exactamente el total contado.
@@ -2356,7 +2216,7 @@ function pintaClasesArb(){
   $('arbMarco').textContent = (a>0 && e.pies.length) ? num(Math.sqrt(a/e.pies.length),1) : '—';
   if(!e.pies.length){ caja.innerHTML=''; return; }
   if(!x){
-    caja.innerHTML='<h4>Distribución por clases diamétricas</h4><p class="arbHint">Pulsa <b>📏 Clases</b> y toca algunos '+
+    caja.innerHTML='<h4>Distribución por clases diamétricas</h4><p class="arbHint">Pulsa <b>Clases</b> y toca algunos '+
       'puntos del estudio, repartidos por toda la parcela, para darles su clase diamétrica. Con ellos se reparten por clases los '+
       num(e.pies.length,0)+' árboles contados.</p>';
     return;
@@ -2410,7 +2270,7 @@ function resumenEstudio(){
   const hoy=new Date().toLocaleDateString('es-ES',{day:'2-digit',month:'long',year:'numeric'});
   const L1=[], met=e.diam ? 'Detección asistida sobre '+(FUENTES[e.fuente]||FUENTES.ambas).nom+', revisada a mano'
                           : 'Conteo manual sobre la ortofoto';
-  L1.push('🌳 ESTUDIO DEL ARBOLADO — '+hoy);
+  L1.push('ESTUDIO DEL ARBOLADO — '+hoy);
   if(estado.monte) L1.push(estado.monte);
   L1.push('');
   e.elegidas.forEach((x,i)=>{
@@ -2425,7 +2285,7 @@ function resumenEstudio(){
   if(e.fcc!=null) L1.push('FCC estimada: '+num(e.fcc,1)+' %');
   if(e.diam) L1.push('Ø de copa: '+num(e.diam.medio,1)+' m de media · mediana '+num(e.diam.mediana,1)+' m');
   L1.push('Método: '+met);
-  if(e.pctMasa>=25) L1.push('', '⚠️ POCO FIABLE: el '+num(e.pctMasa,0)+' % del dosel quedó en masa continua (copas que se tocan). '+
+  if(e.pctMasa>=25) L1.push('', 'POCO FIABLE: el '+num(e.pctMasa,0)+' % del dosel quedó en masa continua (copas que se tocan). '+
     'La densidad se queda corta; la FCC sí es válida.');
   const x=distribucionClases();
   if(x){
@@ -2448,10 +2308,12 @@ function resumenEstudio(){
    Cada pie se dibuja con la misma etiqueta que en el mapa (color de su especie o de su
    clase, inicial de la especie, clase corta y borde rojo si es a cortar). Esas etiquetas
    van como PNG dentro del KMZ, así Google Earth y el visor las muestran sin red. */
-function pngEtiquetaClase(clase,corta,esp){
+const pngEtiquetaClase=(clase,corta,esp)=>{
+  const s=esp!=null&&ESPECIES[esp]?ESPECIES[esp]:null;
+  return pngEtiqueta((s?s.ini+' ':'')+CL_CORTO[clase], s?s.col:CL_COL[clase], corta);
+};
+function pngEtiqueta(txt,fondo,corta){
   const k=3;                                            // resolución: 3 px por px de pantalla
-  const txt=(esp!=null&&ESPECIES[esp]?ESPECIES[esp].ini+' ':'')+CL_CORTO[clase];
-  const fondo=esp!=null&&ESPECIES[esp]?ESPECIES[esp].col:CL_COL[clase];
   const font='800 '+(11*k)+'px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif';
   const cv=document.createElement('canvas'), g=cv.getContext('2d');
   g.font=font;
@@ -2557,7 +2419,7 @@ function kmzEstudio(){
 }
 async function compartirKmz(){
   if(!est().pies.some(pp=>pp[3]!=null)){
-    ponEstado('<span class="tag err">sin clases</span> Pon la clase diamétrica a algún pie con «📏 Clases» para poder compartir el KMZ.');
+    ponEstado('<span class="tag err">sin clases</span> Pon la clase diamétrica a algún pie con «Clases» para poder compartir el KMZ.');
     return;
   }
   const base=(estado.monte||'').trim().replace(/[\\/:*?"<>|]+/g,'_').replace(/\s+/g,'_');
@@ -2575,7 +2437,7 @@ async function compartirKmz(){
   a.href=URL.createObjectURL(blob); a.download=arch; a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   ponEstado('<span class="tag">KMZ guardado</span> <b>'+escH(arch)+'</b> está en <b>Descargas</b>. Envíalo desde allí; '+
-    'en el PC ábrelo en el visor con «➕ Añadir KML/KMZ/GPX» o en Google Earth.');
+    'en el PC ábrelo en el visor con «Añadir KML/KMZ/GPX» o en Google Earth.');
 }
 /* ============================================================
    RESUMEN DEL ESTUDIO EN PDF
@@ -2644,16 +2506,16 @@ function nombrePdf(ids){
 }
 
 /* Encuadre del plano: el recuadro de las parcelas con un margen, y la URL de su ortofoto.
-   Aparte porque «📥 Sin red» descarga de antemano esta misma imagen para el PDF. */
-function encuadrePlano(polis){
+   Aparte porque «Sin red» descarga de antemano esta misma imagen para el PDF. */
+function encuadrePlano(polis, margen=20, lado=1400){
   const pr=(lat,lon)=>L.CRS.EPSG3857.project(L.latLng(lat,lon));
   let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity, lat0=0, nv=0;
   polis.forEach(po=>po[0].forEach(c=>{ const p=pr(c[1],c[0]);
     x0=Math.min(x0,p.x); y0=Math.min(y0,p.y); x1=Math.max(x1,p.x); y1=Math.max(y1,p.y); lat0+=c[1]; nv++; }));
-  const mx=(x1-x0)*.08+20, my=(y1-y0)*.08+20;
+  const mx=(x1-x0)*.08+margen, my=(y1-y0)*.08+margen;
   x0-=mx; x1+=mx; y0-=my; y1+=my;
   const asp=(x1-x0)/(y1-y0);
-  const W=asp>=1?1400:Math.round(1400*asp), H=asp>=1?Math.round(1400/asp):1400;
+  const W=asp>=1?lado:Math.round(lado*asp), H=asp>=1?Math.round(lado/asp):lado;
   const url=ORTO_WMS+'?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OI.OrthoimageCoverage&STYLES='+
     '&CRS=EPSG:3857&BBOX='+[x0,y0,x1,y1].join(',')+'&WIDTH='+W+'&HEIGHT='+H+'&FORMAT=image/jpeg';
   return {x0,y0,x1,y1,lat0,nv,W,H,url,pr};
@@ -2689,8 +2551,12 @@ async function imagenMapa(){
     g.fillStyle=pp[2]?'rgba(255,255,255,.6)':'#13321f'; g.fill();
     g.lineWidth=1.4*u; g.strokeStyle='#7cfc00'; g.stroke();
   });
-  // Escala gráfica y norte
-  const mPx=res/k, obj=W*mPx/5, pot=Math.pow(10,Math.floor(Math.log10(obj)));
+  escalaYNorte(g,W,H,res/k,u);
+  return {url:cv.toDataURL('image/jpeg',.85), w:W, h:H};
+}
+/* Escala gráfica y norte de un plano; mPx, metros de terreno por píxel */
+function escalaYNorte(g,W,H,mPx,u){
+  const obj=W*mPx/5, pot=Math.pow(10,Math.floor(Math.log10(obj)));
   const largo=[1,2,5,10].map(f=>f*pot).filter(v=>v<=obj).pop()||pot, lpx=largo/mPx;
   const bx=14*u, by=H-14*u;
   g.fillStyle='rgba(255,255,255,.85)'; g.fillRect(bx-6*u,by-24*u,lpx+12*u+60*u,30*u);
@@ -2700,14 +2566,13 @@ async function imagenMapa(){
   g.font='bold '+Math.round(20*u)+'px sans-serif'; g.textAlign='center';
   g.lineWidth=4*u; g.strokeStyle='#fff'; g.strokeText('N',W-22*u,30*u); g.fillStyle='#000'; g.fillText('N',W-22*u,30*u);
   g.beginPath(); g.moveTo(W-22*u,36*u); g.lineTo(W-28*u,50*u); g.lineTo(W-16*u,50*u); g.closePath(); g.fill();
-  return {url:cv.toDataURL('image/jpeg',.85), w:W, h:H};
 }
 
 async function generaPdf(){
   const e=est();
   if(!e.elegidas.length) return;
   const btn=$('arbCompartirBtn'); btn.disabled=true;
-  const aviso=t=>{ btn.textContent='⏳ '+t; };
+  const aviso=t=>{ btn.textContent=''+t; };
   try{
     aviso('Preparando…');
     try{ await cargaJsPdf(); }
@@ -2844,7 +2709,7 @@ async function generaPdf(){
     ponEstado('<span class="tag err">error</span> No se pudo crear el PDF: '+escH(err.message));
   }finally{
     btn.disabled=!est().elegidas.length;
-    btn.textContent='📄 Resumen PDF';
+    btn.textContent='Resumen PDF';
   }
 }
 
@@ -2870,7 +2735,7 @@ pintaHintFuente();
 const CL_CORTO=['10','20','30','40','50+'];
 const CL_COL=['#7cb342','#43a047','#2e7d32','#1b5e20','#0b3d14'];
 /* ---- Clases sobre los puntos del estudio ----
-   «📏 Clases» le pone la clase diamétrica a algunos de los pies contados en el mapa. Esos pies hacen de muestra de la masa y, con su
+   «Clases» le pone la clase diamétrica a algunos de los pies contados en el mapa. Esos pies hacen de muestra de la masa y, con su
    proporción, se reparten por clases TODOS los árboles contados (ver pintaClasesArb).
    Conviene clasificar pies repartidos por toda la parcela, no solo los de un rincón. */
 function tocaClaseEstudio(latlng){
@@ -2897,8 +2762,8 @@ function fichaClasePie(k){
     '<div class="spBots">'+ESPECIES.map((s,i)=>'<button data-s="'+i+'" style="--c:'+s.col+'"'+(esp===i?' class="sel"':'')+'>'+s.nom+'</button>').join('')+'</div>'+
     '<small>Clase diamétrica</small>'+
     '<div class="clBots">'+CLASES.map((c,i)=>'<button data-i="'+i+'"'+(pp[3]===i?' class="sel"':'')+'>'+c.nom+'</button>').join('')+'</div>'+
-    '<label><input type="checkbox"'+(pp[4]?' checked':'')+'> 🪓 A cortar</label>'+
-    (tiene?'<button class="quita">✖ Quitar la clase</button>':'');
+    '<label><input type="checkbox"'+(pp[4]?' checked':'')+'> A cortar</label>'+
+    (tiene?'<button class="quita">Quitar la clase</button>':'');
   const chk=d.querySelector('input');
   d.querySelectorAll('.spBots button').forEach(b=>b.onclick=()=>{
     const s=+b.dataset.s; esp = esp===s ? null : s;           // tocar la marcada la desmarca
@@ -2938,7 +2803,7 @@ $('btnClases').onclick=empiezaClases;
 
 /* ---------- Limpiar todo ----------
    Deja el mapa como recién abierto: sin estudio (parcelas elegidas, pies y clases) y sin
-   polígonos dibujados. Las capas, el radar y el nombre del monte se conservan. */
+   polígonos dibujados. Las capas y el nombre del monte se conservan. */
 function limpiaTodo(){
   const e=est(), nd=(estado.dibujos||[]).length;
   if(!nd && !e.elegidas.length && !e.pies.length){ ponEstado('No hay nada que limpiar.'); return; }
@@ -2958,7 +2823,7 @@ $('btnLimpiar').onclick=limpiaTodo;
    El iPhone no lo permite en páginas web: allí el botón no aparece. */
 const pcEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
 function pintaBtnPantalla(){
-  $('btnPantalla').innerHTML = pcEl() ? '⛶<span class="largo"> Salir</span>' : '⛶<span class="largo"> Completa</span>';
+  $('btnPantalla').querySelector('.et').textContent = pcEl() ? 'Salir de pantalla completa' : 'Pantalla completa';
   if(mapa) setTimeout(()=>mapa.invalidateSize(),200);
 }
 (()=>{
@@ -2976,7 +2841,7 @@ function pintaBtnPantalla(){
 })();
 
 /* ============================================================
-   INVENTARIO POR PARCELAS DE CAMPO · parcelas de 8, 12,5 o 25 m
+   INVENTARIO POR PARCELAS DE CAMPO · parcelas de 8, 12,5, 25 o 56,4 m
    ------------------------------------------------------------
    Uno elige el radio de la parcela circular —8 m (201,1 m²), 12,5 m (490,9 m²) o 25 m
    (1963,5 m²); cada parcela guarda el suyo y se pueden mezclar—, se pone en su centro, la
@@ -3000,7 +2865,7 @@ function pintaBtnPantalla(){
    8/18 m y clases de 10 cm) no se puede pasar a estas clases: se aparta en
    estado.campoAnterior.
    ============================================================ */
-const CP_RADIOS=[8,12.5,25], CP_R=12.5, CP_R_MARRAS=8;     // m; CP_R, el de partida
+const CP_RADIOS=[8,12.5,25,56.4], CP_R=12.5, CP_R_MARRAS=8;     // m; CP_R, el de partida
 const radTxt=r=>num(r,r%1?1:0)+' m';
 const CP_ESP=[
   {nom:'Pino',   ini:'Pi', col:'#7cb342', a:8.8e-5,  b:2.55},
@@ -3010,8 +2875,14 @@ const CP_ESP=[
   {nom:'Chopo',  ini:'Ch', col:'#5c6bc0', a:1.52e-4, b:2.49}
 ];
 const NESP=CP_ESP.length;
-const CP_CD=[20,25,30,35,40,45,50,55,60];
-const CP_CL=CP_CD.map(d=>({d, nom:'CD '+d, rango:num(d-2.5,1)+'–'+num(d+2.5,1)+' cm'}));
+/* De 10 a 100 cm. Para contar a mano se ofrecen siempre las de 20 a 60 (CP_BASE); las demás
+   salen cuando algún pie las tiene, por el diámetro que se le haya puesto a su copa. */
+const CP_CD=Array.from({length:19},(_,i)=>10+5*i);
+const CP_BASE=i=>CP_CD[i]>=20 && CP_CD[i]<=60;
+const CP_CL=CP_CD.map((d,i)=>({d, nom:'CD '+d, rango:i===CP_CD.length-1?num(d-2.5,1)+' cm o más':num(d-2.5,1)+'–'+num(d+2.5,1)+' cm'}));
+const iCD=d=>Math.max(0,Math.min(CP_CD.length-1,Math.round((d-10)/5)));      // clase de un diámetro en cm
+/* Las matrices guardadas con las 9 clases de antes (20 a 60) se completan por los dos lados */
+const amplia=m=>m.map(f=>f.length===9 ? [0,0,...f,0,0,0,0,0,0,0,0] : f);
 const areaCirc=r=>Math.PI*r*r;
 const matriz=()=>Array.from({length:NESP},()=>CP_CD.map(()=>0));
 const sumaCl=m=>CP_CD.map((_,i)=>m.reduce((a,f)=>a+f[i],0));
@@ -3030,7 +2901,9 @@ function campo(){
   const c=estado.campo;
   if(!c.tar) c.tar={};
   if(!CP_RADIOS.includes(c.radio)) c.radio=CP_R;
-  if(!c.act) c.act={radio:c.radio, plantas:0, marras:0, n:matriz(), c:matriz(), lat:null, lon:null, prec:null, hora:null, edita:null};
+  if(!c.act) c.act={radio:c.radio, plantas:0, marras:0, n:matriz(), c:matriz(), lat:null, lon:null, prec:null, hora:null, edita:null, copas:[]};
+  if(!c.act.copas) c.act.copas=[];
+  [c.act,...c.parcelas].forEach(p=>{ if(p.n[0].length===9){ p.n=amplia(p.n); p.c=amplia(p.c); } });
   c.parcelas.forEach(p=>{ if(p.marras!=null && p.plantas==null) p.plantas=0; });
   if(!c.act.radio) c.act.radio=CP_R;                          // empezada antes de poder elegir radio
   if(!c.act.marras) c.act.marras=0;
@@ -3040,10 +2913,11 @@ function campo(){
 /* Lo contado en una parcela, para avisar antes de perderlo: «12 pies, 20 plantas y 3 marras» («» si nada) */
 const marrasTxt=n=>n+' marra'+(n===1?'':'s');
 const plantasTxt=n=>n+' planta'+(n===1?'':'s');
-const contado=a=>[totM(a.n)?totM(a.n)+' pies':'', a.plantas?plantasTxt(a.plantas):'', a.marras?marrasTxt(a.marras):''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' y $1');
+const contado=a=>[totM(a.n)?totM(a.n)+' pies':'', (a.copas||[]).length?copasTxt(a.copas.length):'', a.plantas?plantasTxt(a.plantas):'', a.marras?marrasTxt(a.marras):''].filter(Boolean).join(', ').replace(/, ([^,]*)$/,' y $1');
 /* % de marras sobre el total plantado (plantas + marras) */
 const pctMarras=(pl,ma)=>pl+ma ? num(100*ma/(pl+ma),1)+' %' : '—';
-function cpMsg(html){ $('cpMsg').innerHTML=html; }
+/* El mensaje se queda pegado al pie de la hoja y se quita solo */
+function cpMsg(html){ $('cpMsg').innerHTML=html; clearTimeout(cpMsg.t); cpMsg.t=setTimeout(()=>{ $('cpMsg').innerHTML=''; },12000); }
 
 /* ---- Cubicación ---- */
 function tarifa(s){
@@ -3061,65 +2935,88 @@ function valoresM(m){
 
 /* ---- La parcela en curso ---- */
 const posTxt=a=>a.lat!=null
-  ? '📍 Centro: '+num(a.lat,6)+', '+num(a.lon,6)+(a.prec!=null?' <b>(±'+Math.round(a.prec)+' m)</b>':'')+' · círculo de '+radTxt(a.radio)+' en el mapa'
+  ? '<b>Centro fijado</b>: '+num(a.lat,6)+', '+num(a.lon,6)+(a.prec!=null?' <b>(±'+Math.round(a.prec)+' m)</b>':'')+' · círculo de '+radTxt(a.radio)+'.'
   : 'Ponte en el centro de la parcela y pulsa «Geolocalizar»: aparece su círculo de '+radTxt(a.radio)+' en el mapa.';
 function pintaCampoAct(){
   const c=campo(), a=c.act, s=c.esp, nP=a.edita!=null ? a.edita+1 : c.parcelas.length+1;
   const conM=a.radio===CP_R_MARRAS, sup=areaCirc(a.radio), k=1e4/sup, NC=totM(a.c);
-  const vA=valoresM(a.n), vD=valoresM(restaM(a.n,a.c));
-  let h='<div class="cpTit"><span>Parcela '+nP+(a.edita!=null?' · corrigiendo':'')+'</span><small>⭕ '+radTxt(a.radio)+' · '+num(sup,0)+' m² · '+vA.N+' pies'+(NC?' · 🪓 '+NC:'')+(conM?' · '+plantasTxt(a.plantas)+' · '+marrasTxt(a.marras):'')+'</small></div>'+
-    '<div class="cpChips" role="group" aria-label="Radio de la parcela">'+CP_RADIOS.map(x=>'<button data-rad="'+x+'" aria-pressed="'+(x===a.radio)+'"'+
-      (x===a.radio?' class="sel"':'')+'>⭕ '+radTxt(x)+'</button>').join('')+'</div>'+
-    '<div class="arbFila"><button class="arbBt'+(a.lat==null&&!cpGeo?' pri':'')+'" id="cpPos">'+
-      (cpGeo ? '⏳ Buscando'+(a.prec!=null?' · ±'+Math.round(a.prec)+' m':'')+' · toca para fijar'
-        : a.lat==null ? '📍 Geolocalizar el centro' : '📍 Volver a geolocalizar')+'</button>'+
-      (a.lat!=null?'<button class="arbBt" id="cpVer" style="flex:0 0 auto">🎯 Ver</button>':'')+'</div>'+
+  const aMano=totM(a.n)-copasCon(a.copas), vA=valoresM(a.n), vD=valoresM(restaM(a.n,a.c));
+  let h='<div class="cpTit"><span>Parcela '+nP+(a.edita!=null?' · corrigiendo':'')+'</span><small>'+radTxt(a.radio)+' · '+num(sup,0)+' m² · '+vA.N+' pies'+(NC?' · '+NC+' a cortar':'')+(conM?' · '+plantasTxt(a.plantas)+' · '+marrasTxt(a.marras):'')+'</small></div>'+
+    '<div class="cpSeg" role="group" aria-label="Radio de la parcela">'+CP_RADIOS.map(x=>'<button data-rad="'+x+'" aria-pressed="'+(x===a.radio)+'"'+
+      (x===a.radio?' class="sel"':'')+'>'+radTxt(x)+'</button>').join('')+'</div>'+
+    '<div class="arbFila">'+(a.lat==null
+      ? '<button class="arbBt'+(cpGeo?'':' pri')+'" id="cpPos">'+(cpGeo
+          ? 'Buscando'+(cpGeo.mejor?' · ±'+Math.round(cpGeo.mejor.prec)+' m':'')+' · toca para fijar' : 'Geolocalizar el centro')+'</button>'
+      : '<button class="arbBt" id="cpVer">Ver en el mapa</button><button class="arbBt" id="cpQuitaCentro">Eliminar centro</button>')+'</div>'+
     '<div class="arbHint">'+posTxt(a)+'</div>'+
+    (a.lat!=null ? '<div class="cpCopas"><div class="arbFila">'+
+        '<button class="arbBt'+(a.copas.length?'':' pri')+'" id="cpCopas"'+(cpBusca!=null?' disabled':'')+'>'+(cpBusca!=null?''+escH(cpBusca):a.copas.length?'Volver a contar copas':'Contar copas')+'</button>'+
+        '<button class="arbBt'+(a.copas.length?' pri':'')+'" id="cpTocar">'+(a.copas.length?'Ver y editar copas':'Tocar copas en el mapa')+'</button></div>'+
+      '<div class="arbHint">'+(a.copas.length
+        ? '<b>'+copasTxt(a.copas.length)+'</b> · '+num(a.copas.length*k,0)+'/ha · <b>'+copasCon(a.copas)+'</b> con clase. '+
+          (copasCon(a.copas)<a.copas.length?'El resto no entra en los cálculos.':'')
+        : 'Detecta las copas del círculo; luego tocas cada una para ponerle sus datos.')+'</div></div>' : '')+
     (conM ? [['plantas','Plantas','una planta'],['marras','Marras','una marra']].map(([q,t,una])=>
         '<div class="cpFila"><div class="cpCl">'+t+'<small>'+num(a[q]*k,0)+' '+q+'/ha</small></div>'+
         '<button data-rep="'+q+'" data-paso="-1" aria-label="Quitar '+una+'">−</button><span class="cpN">'+a[q]+'</span>'+
         '<button class="mas" data-rep="'+q+'" data-paso="1" aria-label="Añadir '+una+'">+</button></div>').join('')+
       '<div class="arbHint">Total de la parcela: <b>'+(a.plantas+a.marras)+'</b> (plantas + marras) · densidad total <b>'+num((a.plantas+a.marras)*k,0)+
         '/ha</b> · marras <b>'+pctMarras(a.plantas,a.marras)+'</b></div>' : '')+
+    '<details class="mas" id="cpMano"'+(c.mano?' open':'')+'><summary>Contar pies a mano<small>'+(aMano?aMano+' pies':'')+'</small></summary>'+
+    (a.copas.length?'<div class="arbHint">Las copas con clase ya están sumadas: no las cuentes otra vez.</div>':'')+
     '<div class="cpChips">'+CP_ESP.map((e,j)=>'<button data-e="'+j+'" style="--c:'+e.col+'"'+(s===j?' class="sel"':'')+'>'+e.nom+'</button>').join('')+'</div>'+
-    '<div class="cpChips"><button data-m="0"'+(!c.cortar?' class="sel"':'')+'>🌳 Contar pies</button>'+
-      '<button data-m="1"'+(c.cortar?' class="sel" style="background:var(--rojo);border-color:var(--rojo)"':'')+'>🪓 Marcar para cortar</button></div>'+
+    '<div class="cpSeg"><button data-m="0"'+(!c.cortar?' class="sel"':'')+'>Contar pies</button>'+
+      '<button data-m="1"'+(c.cortar?' class="sel rojo"':'')+'>Marcar para cortar</button></div>'+
     '<div class="arbHint">'+(c.cortar
-      ? '<b style="color:var(--rojo)">🪓 Marca, de los pies de '+CP_ESP[s].nom.toLowerCase()+' ya contados, los que se cortarían</b> (cortados/contados). «−» desmarca.'
+      ? '<b style="color:var(--rojo)">Marca, de los pies de '+CP_ESP[s].nom.toLowerCase()+' ya contados, los que se cortarían</b> (cortados/contados). «−» desmarca.'
       : 'Cada «+» suma un pie de <b>'+CP_ESP[s].nom.toLowerCase()+'</b> en su clase diamétrica; «−» lo quita.')+'</div>';
   CP_CL.forEach((cl,i)=>{
-    const det=a.n.map((f,j)=>f[i] ? CP_ESP[j].ini+' '+f[i]+(a.c[j][i]?' (🪓'+a.c[j][i]+')':'') : '').filter(Boolean).join(' · ');
+    if(!CP_BASE(i) && !a.n.some(f=>f[i])) return;
+    const det=a.n.map((f,j)=>f[i] ? CP_ESP[j].ini+' '+f[i]+(a.c[j][i]?' (−'+a.c[j][i]+')':'') : '').filter(Boolean).join(' · ');
     const cifra=c.cortar ? a.c[s][i]+'/'+a.n[s][i] : a.n[s][i];
     h+='<div class="cpFila"><div class="cpCl">'+cl.nom+' <span class="cpRango">'+cl.rango+'</span><small>'+(det||'—')+'</small></div>'+
       '<button data-i="'+i+'" data-d="-1" aria-label="'+(c.cortar?'Desmarcar':'Quitar')+' un pie de '+cl.nom+'">−</button>'+
       '<span class="cpN'+(c.cortar?' corta':'')+'">'+cifra+'</span>'+
       '<button class="mas" data-i="'+i+'" data-d="1" aria-label="'+(c.cortar?'Marcar para cortar':'Añadir')+' un pie de '+cl.nom+'"'+
-        (c.cortar?' style="background:var(--rojo);border-color:var(--rojo);font-size:20px"':'')+'>'+(c.cortar?'🪓':'+')+'</button></div>';
+        (c.cortar?' style="background:var(--rojo);border-color:var(--rojo);color:#fff"':'')+'>'+'+'+'</button></div>';
   });
+  h+='</details>';
   const par=(t,ant,des,d)=>'<div><small>'+t+'</small><span>'+num(ant,d)+(NC?' → '+num(des,d):'')+'</span></div>';
   const par2=(t,v)=>'<div><small>'+t+'</small><span>'+v+'</span></div>';
-  h+='<div class="arbRes cpMini">'+
+  if(vA.N || (conM && a.plantas+a.marras)) h+='<div class="arbRes cpMini">'+
       par('Pies/ha',vA.N*k,vD.N*k,0)+par('AB (m²/ha)',vA.G*k,vD.G*k,1)+
       par('Volumen (m³/ha)',vA.V*k,vD.V*k,1)+
       '<div><small>Ø m. cuadrático (cm)</small><span>'+(vA.dg?num(vA.dg,1):'—')+(NC?' → '+(vD.dg?num(vD.dg,1):'—'):'')+'</span></div>'+
       (conM?par2('Plantas/ha',num(a.plantas*k,0))+par2('Marras/ha',num(a.marras*k,0))+
         par2('Densidad total (/ha)',num((a.plantas+a.marras)*k,0))+par2('% de marras',pctMarras(a.plantas,a.marras)):'')+
     '</div>'+
-    '<div class="arbHint">'+(NC?'Esta parcela, <b>antes → después</b> de la corta.':'Valores de esta parcela.')+'</div>'+
-    '<div class="arbFila"><button class="arbBt pri" id="cpGuardar">✔ Guardar parcela</button>'+
-    '<button class="arbBt" id="cpVaciar">'+(a.edita!=null?'✖ Cancelar':'✖ Vaciar')+'</button></div>';
+    '<div class="arbHint">'+(NC?'<b>Antes → después</b> de la corta.':'')+'</div>';
+  const algo=a.lat!=null || contado(a) || a.edita!=null;     // sin nada empezado no hay qué guardar ni vaciar
+  h+='<div class="arbFila'+(algo?'':' oculto')+'"><button class="arbBt'+(contado(a)?' pri':'')+'" id="cpGuardar">Guardar parcela</button>'+
+    '<button class="arbBt" id="cpVaciar">'+(a.edita!=null?'Cancelar':'Vaciar')+'</button></div>';
   const caja=$('cpAct'); caja.innerHTML=h;
   caja.querySelectorAll('[data-rad]').forEach(b=>b.onclick=()=>ponRadioCampo(+b.dataset.rad));
   caja.querySelectorAll('[data-rep]').forEach(b=>b.onclick=()=>cuentaPlantacion(b.dataset.rep, +b.dataset.paso));
   caja.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{ c.esp=+b.dataset.e; guarda(); pintaCampoAct(); });
   caja.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{ c.cortar=b.dataset.m==='1'; guarda(); pintaCampoAct(); });
   caja.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>cuentaPie(+b.dataset.i, +b.dataset.d));
-  $('cpPos').onclick=()=>geolocalizaCampo(true);
-  if($('cpVer')) $('cpVer').onclick=()=>pintaParcelaAct(true);
+  if($('cpPos')) $('cpPos').onclick=()=>geolocalizaCampo(true);
+  if($('cpQuitaCentro')) $('cpQuitaCentro').onclick=eliminaCentro;
+  $('cpMano').ontoggle=()=>{ c.mano=$('cpMano').open; guarda(); };
+  if($('cpCopas')) $('cpCopas').onclick=cuentaCopas;
+  if($('cpTocar')) $('cpTocar').onclick=empiezaCopas;
+  pintaCampoBots();
+  if($('cpVer')) $('cpVer').onclick=()=>{
+    if(matchMedia('(orientation:portrait)').matches) $('panelCampo').classList.add('oculto');   // en vertical la hoja taparía el círculo
+    pintaParcelaAct(true);
+  };
   $('cpGuardar').onclick=guardaParcelaCampo;
   $('cpVaciar').onclick=()=>{
     if(a.edita==null && contado(a) && !confirm('¿Vaciar la parcela en curso? Se pierde lo contado: '+contado(a)+'.')) return;
-    paraGeoCampo(); c.act=null; guarda(); pintaCampo(); cpMsg(a.edita!=null?'Corrección cancelada.':'Parcela vaciada.');
+    paraGeoCampo(); saleCopas(); c.act=null;
+    if(a.edita==null) Object.assign(campo().act,{radio:a.radio, lat:a.lat, lon:a.lon, prec:a.prec});   // el centro solo se quita con «Eliminar centro»
+    guarda(); pintaCampo(); pintaCampoMapa();
+    cpMsg(a.edita!=null?'Corrección cancelada.':'Parcela vaciada.'+(a.lat!=null?' El centro sigue fijado.':''));
   };
 }
 /* Radio de la parcela en curso; las siguientes empiezan con el último elegido. Las plantas y las
@@ -3129,8 +3026,11 @@ function ponRadioCampo(x){
   if(x===a.radio) return;
   const rep=contado({n:[], plantas:a.plantas, marras:a.marras});
   if(x!==CP_R_MARRAS && rep && !confirm('Las plantas y las marras solo se cuentan en parcelas de '+radTxt(CP_R_MARRAS)+'. ¿Pasar a '+radTxt(x)+' y perder '+rep+'?')) return;
+  const fuera=a.lat!=null && mapa ? a.copas.filter(q=>distM(q,a)>x) : [];
+  if(copasCon(fuera) && !confirm('Con '+radTxt(x)+' quedan fuera '+copasTxt(fuera.length)+', '+copasCon(fuera)+' con sus datos. ¿Cambiar el radio y quitarlas?')) return;
   if(x!==CP_R_MARRAS) a.plantas=a.marras=0;
   a.radio=x; if(a.edita==null) c.radio=x;
+  if(fuera.length) cambiaCopas(a, ()=>{ a.copas=a.copas.filter(q=>!fuera.includes(q)); });
   guarda(); pintaCampoAct(); pintaParcelaAct(false);
   cpMsg('Parcela de '+radTxt(x)+' de radio ('+num(areaCirc(x),0)+' m²).'+(contado(a)?' Lo ya contado se mantiene: comprueba que cae dentro del nuevo círculo.':''));
 }
@@ -3149,14 +3049,19 @@ function cuentaPlantacion(q, d){
    Marcar para cortar: «🪓» marca uno de los pies ya contados de esa especie y clase, «−» lo desmarca. */
 function cuentaPie(i, d){
   const c=campo(), a=c.act, s=c.esp, nomS=CP_ESP[s].nom.toLowerCase(), cl=CP_CL[i].nom;
+  /* Los pies que vienen de una copa se cambian en su ficha; aquí, solo los contados a mano */
+  const mk=matCopas(a.copas), aMano=()=>a.n[s][i]-mk.n[s][i], aManoC=()=>a.c[s][i]-mk.c[s][i];
+  const deCopa=()=>cpMsg('<span class="tag err">son copas</span> Esos pies de '+nomS+' en '+cl+' son copas del mapa: cámbialos en «Ver y editar copas».');
   if(c.cortar){
     if(d>0){
+      if(aMano()-aManoC()<=0 && a.n[s][i]>a.c[s][i]){ deCopa(); return; }
       if(a.n[s][i]-a.c[s][i]<=0){ cpMsg('<span class="tag err">nada que marcar</span> '+(a.n[s][i]
         ? 'Los '+a.n[s][i]+' pies de '+nomS+' en '+cl+' ya están marcados.'
-        : 'No hay pies de '+nomS+' contados en '+cl+'. Cuéntalos primero en «🌳 Contar pies».')); return; }
+        : 'No hay pies de '+nomS+' contados en '+cl+'. Cuéntalos primero en «Contar pies».')); return; }
       a.c[s][i]++;
     }else{
       if(!a.c[s][i]){ cpMsg('<span class="tag err">nada que desmarcar</span> No hay pies de '+nomS+' en '+cl+' marcados para cortar.'); return; }
+      if(aManoC()<=0){ deCopa(); return; }
       a.c[s][i]--;
     }
   }else if(d>0){
@@ -3165,8 +3070,9 @@ function cuentaPie(i, d){
     if(a.lat==null && !cpGeo) geolocalizaCampo(false);
   }else{
     if(!a.n[s][i]){ cpMsg('<span class="tag err">nada que quitar</span> No hay pies de '+nomS+' en '+cl+'. ¿Está elegida la especie correcta?'); return; }
+    if(aMano()<=0){ deCopa(); return; }
     a.n[s][i]--;
-    if(a.c[s][i]>a.n[s][i]) a.c[s][i]=a.n[s][i];
+    if(aManoC()>aMano()) a.c[s][i]--;
   }
   guarda(); pintaCampoAct();
 }
@@ -3174,49 +3080,82 @@ function cuentaPie(i, d){
 /* ---- Geolocalizar el centro ----
    El GPS tarda en afinar: se escucha unos segundos y se queda la lectura más precisa. Para
    solo con ±4 m o mejor, a los 25 s, o al volver a tocar el botón («toca para fijar»).
-   La primera lectura centra el mapa en la parcela. */
+   La primera lectura centra el mapa en la parcela. Mientras busca, el círculo es provisional
+   (gris); al terminar el centro queda FIJO: ni otra lectura del GPS ni contar pies lo mueven.
+   Solo se quita con «Eliminar centro». */
 function geolocalizaCampo(avisa){
-  if(cpGeo){ paraGeoCampo(); return; }
+  if(cpGeo){ fijaCentro(); return; }
+  if(campo().act.lat!=null){ if(avisa) cpMsg('El centro ya está fijado. Para ponerlo en otro sitio, pulsa antes «Eliminar centro».'); return; }
   if(!navigator.geolocation){ if(avisa) cpMsg('<span class="tag err">sin GPS</span> Este dispositivo no da la posición.'); return; }
-  const a=campo().act; let mejor=null, centrado=false;
-  const fin=()=>{ paraGeoCampo(); if(mejor!=null) cpMsg('<span class="tag">posición</span> Centro de la parcela fijado (±'+Math.round(mejor)+' m).'); };
+  const a=campo().act;
   const id=navigator.geolocation.watchPosition(p=>{
     if(campo().act!==a){ paraGeoCampo(); return; }            // la parcela ya se guardó o se vació
-    const acc=p.coords.accuracy;
-    if(mejor==null || acc<=mejor){
-      mejor=acc; a.lat=+p.coords.latitude.toFixed(6); a.lon=+p.coords.longitude.toFixed(6); a.prec=acc; guarda();
-      pintaParcelaAct(!centrado); centrado=true;
+    if(!cpGeo) return;
+    const acc=p.coords.accuracy, primera=!cpGeo.mejor;
+    if(primera || acc<=cpGeo.mejor.prec){
+      cpGeo.mejor={lat:+p.coords.latitude.toFixed(6), lon:+p.coords.longitude.toFixed(6), prec:acc};
+      pintaParcelaAct(primera);
       if(!$('panelCampo').classList.contains('oculto')) pintaCampoAct();
     }
-    if(acc<=4) fin();
-  }, err=>{ paraGeoCampo(); cpMsg('<span class="tag err">sin posición</span> '+escH(err.message||'El GPS no responde.')+
+    if(acc<=4) fijaCentro();
+  }, err=>{
+    if(cpGeo && cpGeo.mejor){ fijaCentro(); return; }         // ya había una lectura buena
+    paraGeoCampo(); cpMsg('<span class="tag err">sin posición</span> '+escH(err.message||'El GPS no responde.')+
       (err.code===1?' Da permiso de ubicación a la app.':'')); }, {enableHighAccuracy:true, maximumAge:0, timeout:30000});
-  cpGeo={id, t:setTimeout(fin, 25000)};
+  cpGeo={id, a, mejor:null, t:setTimeout(()=>{ if(cpGeo && cpGeo.mejor) fijaCentro(); }, 25000)};
   if(avisa) cpMsg('Buscando la posición… quieto en el centro de la parcela.');
   if(!$('panelCampo').classList.contains('oculto')) pintaCampoAct();
+}
+/* Deja fijo el centro en la mejor lectura y para el GPS */
+function fijaCentro(){
+  const g=cpGeo; if(!g) return;
+  if(g.mejor && campo().act===g.a){ Object.assign(g.a, g.mejor); guarda(); }
+  paraGeoCampo();
+  if(g.mejor) cpMsg('<span class="tag">centro fijado</span> Precisión ±'+Math.round(g.mejor.prec)+' m. No se moverá hasta que lo elimines.');
+  else cpMsg('Búsqueda parada: el GPS aún no había dado ninguna posición.');
+}
+function eliminaCentro(){
+  const a=campo().act;
+  if(!confirm('¿Eliminar el centro de la parcela?'+(a.copas.length?'\n\nSe quitan también sus '+copasTxt(a.copas.length)+(copasCon(a.copas)?', '+copasCon(a.copas)+' con sus datos':'')+'.':'')+
+    (totM(a.n)>copasCon(a.copas)?'\n\nLos pies contados a mano se mantienen.':''))) return;
+  saleCopas();
+  if(a.copas.length) cambiaCopas(a, ()=>{ a.copas=[]; });
+  a.lat=a.lon=a.prec=null; guarda(); pintaCampoAct(); pintaParcelaAct(false);
+  cpMsg('Centro eliminado. Ponte en el nuevo centro y pulsa «Geolocalizar el centro».');
 }
 function paraGeoCampo(){
   if(!cpGeo) return;
   navigator.geolocation.clearWatch(cpGeo.id); clearTimeout(cpGeo.t); cpGeo=null;
+  pintaParcelaAct(false);                                     // quita el círculo provisional o lo deja fijo
   if(!$('panelCampo').classList.contains('oculto')) pintaCampoAct();
 }
 /* El círculo de la parcela en curso, en el mapa (azul discontinuo) */
+/* El círculo entero en pantalla, sea de 8 o de 56,4 m */
+const encuadraParcela=(lat,lon,r)=>mapa.fitBounds(L.latLng(lat,lon).toBounds(2*r*1.1),{maxZoom:20});
 function pintaParcelaAct(centra){
   if(!mapa) return;
   if(!cpActCapa) cpActCapa=L.layerGroup().addTo(mapa);
   cpActCapa.clearLayers();
   const a=campo().act;
-  if(a.lat==null) return;
+  if(a.lat==null){
+    const g=cpGeo && cpGeo.a===a ? cpGeo.mejor : null; if(!g) return;
+    L.circle([g.lat,g.lon],{radius:a.radio, color:'#616161', weight:2, dashArray:'3 6', fillOpacity:.04, interactive:false}).addTo(cpActCapa);
+    if(centra) encuadraParcela(g.lat,g.lon,a.radio);
+    return;
+  }
   L.circle([a.lat,a.lon],{radius:a.radio, color:'#00b0ff', weight:3, dashArray:'8 5', fillColor:'#00b0ff', fillOpacity:.1, interactive:false}).addTo(cpActCapa);
   L.circleMarker([a.lat,a.lon],{radius:5, color:'#fff', weight:2, fillColor:'#00b0ff', fillOpacity:1, interactive:false}).addTo(cpActCapa);
-  if(centra) mapa.setView([a.lat,a.lon], Math.max(mapa.getZoom(),19));
+  pintaCopasMapa(cpActCapa, a.copas);
+  if(centra) encuadraParcela(a.lat,a.lon,a.radio);
 }
 function guardaParcelaCampo(){
-  const c=campo(), a=c.act;
+  const c=campo(), a=c.act, sinD=a.copas.length-copasCon(a.copas);
+  if(cpGeo && cpGeo.mejor) fijaCentro();
+  if(sinD && !confirm(copasTxt(sinD)+' sin clase diamétrica: '+(sinD===1?'no entra':'no entran')+' en pies/ha, área basimétrica ni volumen. ¿Guardar la parcela así?')) return;
   if(!contado(a) && !confirm('La parcela no tiene pies. ¿Guardarla igualmente? Cuenta como una parcela sin arbolado (0 pies/ha).')) return;
   if(a.lat==null && !confirm('La parcela no está geolocalizada. ¿Guardarla sin posición?')) return;
-  paraGeoCampo();
-  const p={radio:a.radio, n:a.n, c:a.c, lat:a.lat, lon:a.lon, prec:a.prec, hora:a.hora||new Date().toISOString()};
+  paraGeoCampo(); saleCopas();
+  const p={radio:a.radio, n:a.n, c:a.c, copas:a.copas, lat:a.lat, lon:a.lon, prec:a.prec, hora:a.hora||new Date().toISOString()};
   if(a.radio===CP_R_MARRAS){ p.plantas=a.plantas; p.marras=a.marras; }
   const k=a.edita!=null ? a.edita : c.parcelas.length;
   if(a.edita!=null) c.parcelas[a.edita]=p; else c.parcelas.push(p);
@@ -3251,6 +3190,11 @@ function calcCampo(){
     const vp=P.map(p=>valoresM(p.n)), as=P.map(p=>areaCirc(p.radio));
     r.eN=est(vp.map(v=>v.N),as); r.eG=est(vp.map(v=>v.G),as); r.eV=est(vp.map(v=>v.V),as);
   }
+  const PC=P.filter(p=>(p.copas||[]).length);
+  if(PC.length){
+    const AC=PC.reduce((x,p)=>x+areaCirc(p.radio),0), N=PC.reduce((x,p)=>x+p.copas.length,0);
+    r.cop={n:PC.length, N, con:PC.reduce((x,p)=>x+copasCon(p.copas),0), ha:N*1e4/AC};
+  }
   /* Plantas y marras: solo de las parcelas de 8 m, que es donde se cuentan */
   const PM=P.filter(p=>p.marras!=null);
   if(PM.length){
@@ -3265,11 +3209,13 @@ function calcCampo(){
 /* ---- Resultados ---- */
 function pintaCampoRes(){
   const r=calcCampo(), caja=$('cpRes');
-  $('cpPdf').disabled=$('cpCsv').disabled=!r;
+  pintaCampoBots();
   if(!r){ caja.innerHTML=''; return; }
   const C=r.corta, S=r.sup;
   let h='<h4>Resultados · '+r.P.length+' parcela'+(r.P.length===1?'':'s')+' ('+num(r.A,0)+' m²)</h4>';
   if(r.an.N<20) h+='<p class="arbHint"><span class="tag err">muestra pequeña</span> Con menos de 20 pies medidos los resultados son orientativos.</p>';
+  if(r.cop) h+='<p class="arbHint"><b>'+copasTxt(r.cop.N)+'</b> en '+r.cop.n+' parcela'+(r.cop.n===1?'':'s')+' · '+num(r.cop.ha,0)+' copas/ha · '+r.cop.con+' con clase diamétrica.'+
+    (r.cop.con<r.cop.N?' <span class="tag err">faltan datos</span> '+copasTxt(r.cop.N-r.cop.con)+' sin clase no entra'+(r.cop.N-r.cop.con===1?'':'n')+' en los resultados.':'')+'</p>';
   const fila=(t,a,b,d,dd)=>'<tr><td>'+t+'</td><td><b>'+(a==null?'—':num(a,d))+'</b></td>'+
     (C?'<td style="color:var(--rojo)">'+(b.co==null?'—':num(b.co,dd??d))+'</td><td><b>'+(b.de==null?'—':num(b.de,d))+'</b></td>':'')+'</tr>';
   h+='<div class="cpTabla"><table class="res"><tr><th></th><th>'+(C?'Antes':'Valor')+'</th>'+(C?'<th>Corta</th><th>Después</th>':'')+'</tr>'+
@@ -3293,7 +3239,7 @@ function pintaCampoRes(){
   }
   /* Por clase diamétrica */
   h+='<h4>Por clase diamétrica</h4><div class="cpTabla"><table class="res"><tr><th>CD</th><th>Medidos</th><th>Pies/ha</th><th>AB m²/ha</th><th>Vol. m³/ha</th>'+
-    (C?'<th>🪓 Pies/ha</th><th>Quedan pies/ha</th>':'')+'</tr>'+
+    (C?'<th>Corta pies/ha</th><th>Quedan pies/ha</th>':'')+'</tr>'+
     CP_CL.map((cl,i)=>!r.an.n[i]?'':'<tr><td>'+cl.d+'</td><td>'+r.an.n[i]+'</td><td>'+num(r.an.ha[i],1)+'</td><td>'+num(r.an.g[i],2)+'</td><td>'+num(r.an.vol[i],1)+'</td>'+
       (C?'<td style="color:var(--rojo)">'+num(r.co.ha[i],1)+'</td><td>'+num(r.de.ha[i],1)+'</td>':'')+'</tr>').join('')+
     '<tr class="tot"><td>Total</td><td>'+r.an.N+'</td><td>'+num(r.an.Nha,1)+'</td><td>'+num(r.an.Gha,2)+'</td><td>'+num(r.an.Vha,1)+'</td>'+
@@ -3313,19 +3259,19 @@ function pintaCampoRes(){
 }
 function pintaCampoLista(){
   const c=campo();
-  $('cpLista').innerHTML=c.parcelas.length ? c.parcelas.map((p,k)=>{
+  $('cpLista').innerHTML=c.parcelas.length ? '<h4>Parcelas guardadas</h4>'+c.parcelas.map((p,k)=>{
       const v=valoresM(p.n), NC=totM(p.c), kk=1e4/areaCirc(p.radio);
-      return '<div class="offMapa'+(c.act.edita===k?' on':'')+'"><div><b>Parcela '+(k+1)+(p.lat==null?' · sin posición':'')+'</b><small>⭕ '+radTxt(p.radio)+' · '+v.N+' pies'+(NC?' (🪓 '+NC+')':'')+
+      return '<div class="offMapa'+(c.act.edita===k?' on':'')+'"><div><b>Parcela '+(k+1)+(p.lat==null?' · sin posición':'')+'</b><small>'+radTxt(p.radio)+' · '+v.N+' pies'+(NC?' ('+NC+' a cortar)':'')+((p.copas||[]).length?' · '+copasTxt(p.copas.length):'')+
         ' · '+num(v.N*kk,0)+' pies/ha · '+num(v.G*kk,1)+' m²/ha · '+num(v.V*kk,0)+' m³/ha'+(p.marras!=null?' · '+plantasTxt(p.plantas)+' + '+marrasTxt(p.marras)+' = '+num((p.plantas+p.marras)*kk,0)+'/ha ('+pctMarras(p.plantas,p.marras)+' marras)':'')+'</small></div>'+
-        '<button class="arbBt" data-ed="'+k+'" aria-label="Corregir la parcela">✏️</button>'+
-        '<button class="arbBt" data-bo="'+k+'" aria-label="Borrar la parcela">🗑</button></div>';
-    }).join('') : '<div class="arbHint gris">Aún no hay parcelas guardadas.</div>';
+        '<button class="arbBt" data-ed="'+k+'" aria-label="Corregir la parcela">Editar</button>'+
+        '<button class="arbBt" data-bo="'+k+'" aria-label="Borrar la parcela">Borrar</button></div>';
+    }).join('') : '';
   $('cpLista').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{
     const k=+b.dataset.ed, p=c.parcelas[k];
     if(c.act.edita==null && contado(c.act) && !confirm('La parcela en curso tiene '+contado(c.act)+' sin guardar y se perderán. ¿Corregir la parcela '+(k+1)+'?')) return;
-    paraGeoCampo();
-    c.act={radio:p.radio, plantas:p.plantas||0, marras:p.marras||0, n:p.n.map(f=>f.slice()), c:p.c.map(f=>f.slice()), lat:p.lat, lon:p.lon, prec:p.prec, hora:p.hora, edita:k};
-    guarda(); pintaCampo(); $('cpAct').scrollIntoView({block:'start', behavior:'smooth'});
+    paraGeoCampo(); saleCopas();
+    c.act={radio:p.radio, copas:(p.copas||[]).map(q=>({...q})), plantas:p.plantas||0, marras:p.marras||0, n:p.n.map(f=>f.slice()), c:p.c.map(f=>f.slice()), lat:p.lat, lon:p.lon, prec:p.prec, hora:p.hora, edita:k};
+    guarda(); pintaCampo(); pintaCampoMapa(); $('cpAct').scrollIntoView({block:'start', behavior:'smooth'});
     cpMsg('Corrigiendo la parcela '+(k+1)+': cambia lo que haga falta y pulsa «Guardar parcela».');
   });
   $('cpLista').querySelectorAll('[data-bo]').forEach(b=>b.onclick=()=>{
@@ -3350,13 +3296,13 @@ function pintaCampoDatos(){
 /* Tarifas de cubicación editables: V = a · dᵇ por especie */
 function pintaCampoTar(){
   const c=campo(), caja=$('cpTar');
-  if(caja.contains(document.activeElement)){ caja.querySelectorAll('[data-v30]').forEach(o=>o.textContent=num(volPie(+o.dataset.v30,2),3)); return; }
+  if(caja.contains(document.activeElement)){ caja.querySelectorAll('[data-v30]').forEach(o=>o.textContent=num(volPie(+o.dataset.v30,4),3)); return; }
   caja.innerHTML='<div class="cpTarF cpTarCab"><span>Especie</span><span>a</span><span>b</span><span>V 30 cm</span></div>'+
     CP_ESP.map((e,s)=>{ const t=c.tar[s]||{};
       return '<div class="cpTarF"><span><span class="pto" style="background:'+e.col+'"></span>'+e.nom+'</span>'+
         '<input type="text" inputmode="decimal" data-s="'+s+'" data-k="a" value="'+escH(t.a!=null?t.a:String(e.a).replace('.',','))+'" autocomplete="off">'+
         '<input type="text" inputmode="decimal" data-s="'+s+'" data-k="b" value="'+escH(t.b!=null?t.b:String(e.b).replace('.',','))+'" autocomplete="off">'+
-        '<span data-v30="'+s+'">'+num(volPie(s,2),3)+'</span></div>'; }).join('')+
+        '<span data-v30="'+s+'">'+num(volPie(s,4),3)+'</span></div>'; }).join('')+
     '<div class="arbFila"><button class="arbBt" id="cpTarRest">↺ Volver a las de serie</button></div>';
   caja.querySelectorAll('input').forEach(inp=>inp.addEventListener('input',()=>{
     const s=+inp.dataset.s; c.tar[s]=Object.assign({}, c.tar[s], {[inp.dataset.k]:inp.value.trim()});
@@ -3372,9 +3318,10 @@ function pintaCampoMapa(){
   if(!cpMarcas) cpMarcas=L.layerGroup().addTo(mapa);
   cpMarcas.clearLayers();
   campo().parcelas.forEach((p,k)=>{
-    if(p.lat==null) return;
+    if(p.lat==null || campo().act.edita===k) return;           // la que se corrige ya sale en azul
     L.circle([p.lat,p.lon],{radius:p.radio, color:'#ff9800', weight:2, fillColor:'#ff9800', fillOpacity:.12, interactive:false}).addTo(cpMarcas);
-    L.marker([p.lat,p.lon],{interactive:false, icon:L.divIcon({className:'', html:'<div class="radarEt">P'+(k+1)+'</div>'})}).addTo(cpMarcas);
+    pintaCopasMapa(cpMarcas, p.copas||[]);
+    L.marker([p.lat,p.lon],{interactive:false, icon:L.divIcon({className:'', html:'<div class="rotuloMapa">P'+(k+1)+'</div>'})}).addTo(cpMarcas);
   });
   pintaParcelaAct(false);
 }
@@ -3397,14 +3344,245 @@ $('cpDelEstudio').onclick=()=>{
 };
 $('cpBorrar').onclick=()=>{
   const c=campo();
-  if(!c.parcelas.length && !contado(c.act)){ cpMsg('No hay nada que borrar.'); return; }
-  if(!confirm('¿Borrar todo el inventario de campo ('+c.parcelas.length+' parcelas)? Los datos del rodal y las tarifas se mantienen. No se puede deshacer.')) return;
-  paraGeoCampo(); c.parcelas=[]; c.act=null; guarda(); pintaCampo(); pintaCampoMapa(); cpMsg('Inventario de campo borrado.');
+  if(!c.parcelas.length && !contado(c.act) && c.act.lat==null){ cpMsg('No hay nada que borrar.'); return; }
+  if(!confirm('¿Borrar todo el inventario de campo ('+c.parcelas.length+' parcelas)? También se quitan la parcela en curso, su centro y sus copas. Los datos del rodal y las tarifas se mantienen. No se puede deshacer.')) return;
+  paraGeoCampo(); saleCopas(); c.parcelas=[]; c.act=null; guarda(); pintaCampo(); pintaCampoMapa(); cpMsg('Inventario de campo borrado.');
 };
 
-/* ---- Salidas: PDF y CSV ---- */
-async function entregaCampo(blob, nombre){
-  if(navigator.canShare){
+/* ============================================================
+   COPAS DE LA PARCELA DE CAMPO
+   ------------------------------------------------------------
+   Con el centro fijado, «Contar copas» busca las copas con la misma detección del estudio
+   (ver analiza) y se queda con las que tienen su centro dentro del círculo. Se analiza un
+   círculo mayor que la parcela (30 m más de radio): los umbrales se calculan con lo que se
+   ve, y dentro de 8 m puede no haber más que copa o más que pasto.
+   Cada copa es {lat, lon, m, dc, d, cd, esp, corta}: m=1 si se ha puesto a mano, dc el Ø de
+   copa en m, d el diámetro normal en cm (si se ha medido), cd el índice de su clase en CP_CD,
+   esp el de su especie en CP_ESP. Las que tienen clase SUMAN en la tabla de la parcela
+   (a.n y a.c): así entran en pies/ha, AB, volumen, PDF y CSV como cualquier otro pie.
+   ============================================================ */
+let cpBusca=null, cpUltEsp=null;
+const copasCon=cs=>(cs||[]).filter(k=>k.cd!=null).length;
+const copasTxt=n=>n+' copa'+(n===1?'':'s');
+const copaEt=k=>(k.esp!=null?CP_ESP[k.esp].ini+' ':'')+(k.cd!=null?CP_CD[k.cd]:'?');
+const copaCol=k=>k.esp!=null?CP_ESP[k.esp].col:'#757575';
+function matCopas(cs){
+  const n=matriz(), c=matriz();
+  (cs||[]).forEach(k=>{ if(k.cd!=null && k.esp!=null){ n[k.esp][k.cd]++; if(k.corta) c[k.esp][k.cd]++; } });
+  return {n,c};
+}
+/* Todo cambio en las copas pasa por aquí: la tabla de la parcela recibe solo la diferencia,
+   y lo contado a mano con «+» se queda como estaba */
+function cambiaCopas(a, fn){
+  const x=matCopas(a.copas); fn(); const y=matCopas(a.copas);
+  a.n.forEach((f,s)=>f.forEach((v,i)=>{ f[i]=v+y.n[s][i]-x.n[s][i]; a.c[s][i]+=y.c[s][i]-x.c[s][i]; }));
+  if(!a.hora) a.hora=new Date().toISOString();
+  guarda(); pintaParcelaAct(false); pintaTira();
+  if(!$('panelCampo').classList.contains('oculto')) pintaCampoAct();
+}
+/* Círculo como anillo cerrado de [lon,lat] */
+function anilloCirc(lat, lon, r, n=64){
+  const g=180/Math.PI, an=[];
+  for(let i=0;i<n;i++){ const t=2*Math.PI*i/n;
+    an.push([+(lon+r*Math.sin(t)/(R_TIERRA*Math.cos(lat/g))*g).toFixed(7), +(lat+r*Math.cos(t)/R_TIERRA*g).toFixed(7)]); }
+  an.push(an[0].slice());
+  return an;
+}
+const distM=(a,b)=>L.latLng(a.lat,a.lon).distanceTo([b.lat,b.lon]);
+
+async function cuentaCopas(){
+  const a=campo().act;
+  if(cpBusca!=null || !mapa) return;
+  if(a.lat==null){ cpMsg('<span class="tag err">sin centro</span> Geolocaliza antes el centro de la parcela.'); return; }
+  const lat=a.lat, lon=a.lon, zona=[[anilloCirc(lat,lon,a.radio+30)]];
+  const aviso=t=>{ cpBusca=t; const b=$('cpCopas'); if(b) b.textContent=''+t; };
+  cpBusca='Analizando…'; pintaCampoAct();
+  let r=null, fuente='ambas', fallo='';
+  try{
+    r=await analiza(zona, fuente, FUENTES[fuente], aviso);
+    if(r.error){ fuente='orto'; r=await analiza(zona, fuente, FUENTES[fuente], aviso); }   // sin LiDAR, con la ortofoto sola
+    if(r.error) fallo=r.error;
+  }catch(err){ console.error(err); fallo='<span class="tag err">error</span> '+escH(err.message); }
+  cpBusca=null;
+  /* Mientras se analizaba, la parcela se ha guardado, vaciado o se ha eliminado su centro */
+  if(campo().act!==a || a.lat!==lat || a.lon!==lon){ pintaCampoAct(); return; }
+  if(fallo){ pintaCampoAct(); cpMsg(fallo+'<br>Puedes marcar las copas a mano con «Tocar copas en el mapa».'); return; }
+  /* Repetir no pierde trabajo: se quedan las copas con datos y las puestas a mano */
+  const quedan=a.copas.filter(k=>k.m || k.cd!=null || k.esp!=null);
+  const rumbo=k=>(Math.atan2((k.lon-lon)*Math.cos(lat*Math.PI/180), k.lat-lat)+2*Math.PI)%(2*Math.PI);
+  const nuevas=r.copas.map(k=>({lat:+k.ll.lat.toFixed(7), lon:+k.ll.lng.toFixed(7), m:0, dc:+(2*Math.sqrt(k.m2/Math.PI)).toFixed(1)}))
+    .filter(k=>distM(k,a)<=a.radio && !quedan.some(q=>distM(k,q)<Math.max(1.5,k.dc/2)))
+    .sort((x,y)=>rumbo(x)-rumbo(y));                          // numeradas desde el norte, como en campo
+  cambiaCopas(a, ()=>{ a.copas=quedan.concat(nuevas); });
+  const masa=r.nCopa ? 100*r.pxMasa/r.nCopa : 0;
+  empiezaCopas();
+  cpMsg('<span class="tag">copas</span> <b>'+copasTxt(a.copas.length)+'</b> en la parcela'+(quedan.length?' ('+quedan.length+' ya estaban)':'')+
+    ', sobre '+FUENTES[fuente].nom+'. Repásalas en el mapa.'+
+    (r.incidencias.length?'<br><span class="tag err">incompleto</span> '+escH(r.incidencias.join(' · '))+'.':'')+
+    (masa>=25?'<br><span class="tag err">poco fiable</span> En esta zona las copas se tocan y no se pueden separar bien: añade a mano las que falten.':''));
+  avisoMapa(''+copasTxt(a.copas.length)+(masa>=25?' · las copas se tocan: repasa si falta alguna':' en la parcela'), 4500);
+}
+
+/* ---- Las copas en el mapa: tocar una abre su ficha; tocar un hueco añade otra ---- */
+function empiezaCopas(){
+  const a=campo().act;
+  if(!mapa || a.lat==null) return;
+  saleDeModo(); modoArb='copas';
+  mapa.closePopup(); $('panelCampo').classList.add('oculto');
+  mapa.fitBounds(L.latLng(a.lat,a.lon).toBounds(2*a.radio*1.1),{maxZoom:20});
+  pintaArb();
+}
+function saleCopas(){
+  if(modoArb!=='copas') return;
+  modoArb=null; if(mapa) mapa.closePopup(); pintaArb();
+}
+function finCopas(){ saleCopas(); abrePanelCampo(); }
+function tocaCopa(ll){
+  const a=campo().act, pt=mapa.latLngToContainerPoint(ll);
+  let k=-1, dmin=22;                                           // px: un dedo
+  a.copas.forEach((q,i)=>{ const d=pt.distanceTo(mapa.latLngToContainerPoint([q.lat,q.lon])); if(d<dmin){ dmin=d; k=i; } });
+  if(k>=0){ fichaCopa(k); return; }
+  const q={lat:+ll.lat.toFixed(7), lon:+ll.lng.toFixed(7), m:1};
+  if(a.lat==null || distM(q,a)>a.radio){ avisoMapa('Fuera de la parcela: esa copa no se cuenta'); return; }
+  cambiaCopas(a, ()=>a.copas.push(q));
+  if(navigator.vibrate) navigator.vibrate(12);
+  avisoMapa('Copa '+a.copas.length+' añadida · tócala para ponerle diámetro y especie');
+}
+function fichaCopa(k){
+  const a=campo().act, q=a.copas[k]; if(!q) return;
+  let esp=q.esp!=null ? q.esp : cpUltEsp!=null ? cpUltEsp : campo().esp, cd=q.cd!=null ? q.cd : null;
+  const d=document.createElement('div'); d.className='fichaCl fichaCopa';
+  const txtD=v=>String(v).replace('.',',');
+  d.innerHTML='<b>Copa '+(k+1)+' de '+a.copas.length+'</b><br><span class="gris">'+(q.m?'Puesta a mano':'Detectada')+
+      (q.dc?' · Ø de copa '+num(q.dc,1)+' m':'')+' · '+copasCon(a.copas)+' con clase</span>'+
+    '<small>Especie</small><div class="spBots">'+CP_ESP.map((s,i)=>'<button data-s="'+i+'" style="--c:'+s.col+'">'+s.nom+'</button>').join('')+'</div>'+
+    '<small>Diámetro normal (cm)</small><div class="cdFila"><input type="text" inputmode="decimal" autocomplete="off" aria-label="Diámetro normal en centímetros" placeholder="p. ej. 37,5" value="'+(q.d!=null?txtD(q.d):'')+'"><span class="cdTxt"></span></div>'+
+    '<small>Clase diamétrica</small><div class="cdBots">'+CP_CL.map((c,i)=>CP_BASE(i)||i===cd?'<button data-i="'+i+'">'+c.d+'</button>':'').join('')+'</div>'+
+    '<label><input type="checkbox"'+(q.corta?' checked':'')+'> A cortar</label>'+
+    '<div class="arbFila"><button class="arbBt pri" data-g="0">Guardar</button><button class="arbBt" data-g="1">Siguiente</button></div>'+
+    '<button class="quita">Eliminar esta copa</button>';
+  const inp=d.querySelector('.cdFila input'), txt=d.querySelector('.cdTxt'), chk=d.querySelector('label input');
+  const pinta=()=>{
+    d.querySelectorAll('.spBots button').forEach(b=>b.classList.toggle('sel', +b.dataset.s===esp));
+    d.querySelectorAll('.cdBots button').forEach(b=>b.classList.toggle('sel', +b.dataset.i===cd));
+    txt.innerHTML=cd!=null ? '<b>'+CP_CL[cd].nom+'</b><br>'+CP_CL[cd].rango : 'Sin clase';
+  };
+  /* El diámetro escrito pone la clase; una clase tocada que no le corresponde lo borra */
+  const lee=()=>/^\s*\d+([.,]\d+)?\s*$/.test(inp.value) ? decimal(inp.value.trim()) : null;
+  const valido=v=>v!=null && v>=7.5 && v<=300;
+  inp.oninput=()=>{ const v=lee(); cd=valido(v) ? iCD(v) : null; pinta(); };
+  inp.onkeydown=ev=>{ if(ev.key==='Enter') d.querySelector('[data-g="0"]').click(); };
+  d.querySelectorAll('.spBots button').forEach(b=>b.onclick=()=>{ esp=+b.dataset.s; pinta(); });
+  d.querySelectorAll('.cdBots button').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i; cd = cd===i && !inp.value.trim() ? null : i;
+    if(lee()==null || iCD(lee())!==cd) inp.value='';
+    pinta();
+  });
+  d.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{
+    const v=lee();
+    if(inp.value.trim() && !valido(v)){ txt.innerHTML='<b style="color:var(--rojo)">Entre 7,5 y 300 cm</b>'; return; }
+    cambiaCopas(a, ()=>{ q.esp=esp; q.cd=cd; q.d=v; q.corta=chk.checked?1:0; });
+    cpUltEsp=esp; mapa.closePopup();
+    if(navigator.vibrate) navigator.vibrate(15);
+    if(b.dataset.g==='1'){
+      const n=a.copas.length, sig=Array.from({length:n-1},(_,j)=>(k+1+j)%n).find(j=>a.copas[j].cd==null);
+      if(sig==null) avisoMapa('Todas las copas tienen ya su clase'); else fichaCopa(sig);
+    }
+  });
+  d.querySelector('.quita').onclick=()=>{
+    if(q.cd!=null && !confirm('¿Eliminar la copa '+(k+1)+' con sus datos ('+copaEt(q)+')?')) return;
+    mapa.closePopup(); cambiaCopas(a, ()=>{ a.copas=a.copas.filter(z=>z!==q); });
+  };
+  pinta();
+  const t=mapa.getSize(), w=Math.min(280, t.x-60);
+  L.popup({minWidth:w, maxWidth:w, maxHeight:Math.max(220,t.y-90), autoPanPaddingTopLeft:[8,10], autoPanPaddingBottomRight:[8,66]})
+    .setLatLng([q.lat,q.lon]).setContent(d).openOn(mapa);
+}
+function pintaCopasMapa(capa, copas){
+  copas.forEach(k=>{
+    if(k.dc) L.circle([k.lat,k.lon],{radius:k.dc/2, color:copaCol(k), weight:1.5, opacity:.9, fillOpacity:.08, interactive:false}).addTo(capa);
+    if(k.cd!=null) L.marker([k.lat,k.lon],{interactive:false, keyboard:false, icon:L.divIcon({className:'', iconSize:null,
+      html:'<div class="arbCl'+(k.corta?' corta':'')+'" style="background:'+copaCol(k)+'">'+copaEt(k)+'</div>'})}).addTo(capa);
+    else L.circleMarker([k.lat,k.lon],{radius:6, color:'#000', weight:1.5, fillColor:k.m?'#ffeb3b':'#fff', fillOpacity:.95, interactive:false}).addTo(capa);
+  });
+}
+
+/* ---- Salidas de las copas ---- */
+/* Las parcelas guardadas y la que está en curso (o su corrección, en el sitio de la original) */
+function parcelasConCopas(){
+  const c=campo(), a=c.act, ps=c.parcelas.map((p,k)=>({p:a.edita===k?a:p, n:k+1}));
+  if(a.edita==null) ps.push({p:a, n:c.parcelas.length+1});
+  return ps.filter(o=>o.p.lat!=null && (o.p.copas||[]).length);
+}
+function pintaCampoBots(){
+  const c=campo();
+  $('cpPdf').disabled=!c.parcelas.length && !contado(c.act);
+  $('cpBorrar').classList.toggle('oculto', !c.parcelas.length && !contado(c.act) && c.act.lat==null);
+  $('cpCsv').disabled=!c.parcelas.length;
+  $('cpKmz').disabled=!parcelasConCopas().length;
+}
+const copaDesc=k=>[k.esp!=null?CP_ESP[k.esp].nom:'Sin especie', k.d!=null?'Ø '+num(k.d,k.d%1?1:0)+' cm':'', k.cd!=null?CP_CL[k.cd].nom:'sin clase',
+  k.dc?'copa de '+num(k.dc,1)+' m':'', k.corta?'a cortar':''].filter(Boolean).join(' · ');
+function kmzCopas(){
+  const x=t=>escH(t), dato=(n,v)=>v==null||v===''?'':'<Data name="'+n+'"><value>'+x(v)+'</value></Data>';
+  const iconos=new Map(), archivos=[];
+  const icono=k=>{
+    const id='copa_'+(k.esp!=null?k.esp:'x')+'_'+(k.cd!=null?CP_CD[k.cd]:'x')+(k.corta?'_corta':'');
+    if(!iconos.has(id)){
+      const ic=pngEtiqueta(copaEt(k), copaCol(k), k.corta);
+      iconos.set(id,ic); archivos.push({nombre:'iconos/'+id+'.png', datos:ic.png});
+    }
+    return id;
+  };
+  const carpetas=parcelasConCopas().map(({p,n})=>'<Folder><name>Parcela '+n+' ('+copasTxt(p.copas.length)+')</name>'+
+    '<Placemark><name>Parcela '+n+'</name><styleUrl>#parcela</styleUrl><description>'+x('Radio '+radTxt(p.radio)+' · '+copasTxt(p.copas.length)+' · '+copasCon(p.copas)+' con clase diamétrica')+'</description>'+
+      '<ExtendedData>'+dato('parcela',n)+dato('radio_m',p.radio)+dato('superficie_m2',areaCirc(p.radio).toFixed(1))+dato('copas',p.copas.length)+'</ExtendedData>'+
+      '<Polygon><outerBoundaryIs><LinearRing><coordinates>'+anilloCirc(p.lat,p.lon,p.radio).map(v=>v[0]+','+v[1]+',0').join(' ')+'</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>'+
+    '<Placemark><name>Centro '+n+'</name><styleUrl>#centro</styleUrl><ExtendedData>'+dato('precision_m',p.prec!=null?Math.round(p.prec):null)+'</ExtendedData>'+
+      '<Point><coordinates>'+p.lon+','+p.lat+',0</coordinates></Point></Placemark>'+
+    p.copas.map((k,i)=>'<Placemark><name>'+x('P'+n+'-'+(i+1)+' · '+copaEt(k))+'</name><styleUrl>#'+icono(k)+'</styleUrl>'+
+      '<description>'+x(copaDesc(k))+'</description><ExtendedData>'+dato('parcela',n)+dato('copa',i+1)+
+      dato('especie',k.esp!=null?CP_ESP[k.esp].nom:null)+dato('diametro_cm',k.d)+dato('clase_diametrica',k.cd!=null?CP_CL[k.cd].nom:null)+
+      dato('diametro_copa_m',k.dc)+dato('a_cortar',k.corta?'sí':'no')+dato('origen',k.m?'a mano':'detectada')+'</ExtendedData>'+
+      '<Point><coordinates>'+k.lon+','+k.lat+',0</coordinates></Point></Placemark>').join('')+'</Folder>').join('');
+  const estilos=[...iconos].map(([id,ic])=>'<Style id="'+id+'"><IconStyle><scale>'+(ic.lado/32).toFixed(3)+'</scale>'+
+    '<Icon><href>iconos/'+id+'.png</href></Icon><hotSpot x="0.5" y="0.5" xunits="fraction" yunits="fraction"/></IconStyle>'+
+    '<LabelStyle><scale>0</scale></LabelStyle></Style>').join('');
+  const kml='<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>'+
+    x('Copas por parcelas'+(estado.monte?' — '+estado.monte:''))+'</name>'+
+    '<Style id="parcela"><LineStyle><color>ffffb000</color><width>3</width></LineStyle><PolyStyle><color>1affb000</color></PolyStyle></Style>'+
+    '<Style id="centro"><IconStyle><scale>0.6</scale></IconStyle><LabelStyle><scale>0.7</scale></LabelStyle></Style>'+
+    estilos+carpetas+'</Document></kml>';
+  return zipSinComprimir([{nombre:'doc.kml', datos:new TextEncoder().encode(kml)}].concat(archivos));
+}
+/* Plano de una parcela con sus copas numeradas, para el PDF; null sin ortofoto */
+async function imagenCopas(p){
+  const {x0,y1,x1,W,H,url,pr}=encuadrePlano([[anilloCirc(p.lat,p.lon,p.radio)]], 3, 900);
+  const im=await cargaImg(url); if(!im) return null;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const g=cv.getContext('2d'); g.drawImage(im,0,0,W,H);
+  const res=(x1-x0)/W, mPx=res*Math.cos(p.lat*Math.PI/180), u=W/700;
+  const aPx=(lat,lon)=>{ const q=pr(lat,lon); return [(q.x-x0)/res,(y1-q.y)/res]; };
+  const aro=(lat,lon,r,col,w)=>{ const [x,y]=aPx(lat,lon); g.beginPath(); g.arc(x,y,r,0,2*Math.PI); g.lineWidth=w; g.strokeStyle=col; g.stroke(); };
+  aro(p.lat,p.lon,p.radio/mPx,'rgba(0,0,0,.55)',6*u); aro(p.lat,p.lon,p.radio/mPx,'#00b0ff',3.5*u);
+  const [cx,cy]=aPx(p.lat,p.lon);
+  g.beginPath(); g.moveTo(cx-9*u,cy); g.lineTo(cx+9*u,cy); g.moveTo(cx,cy-9*u); g.lineTo(cx,cy+9*u); g.lineWidth=3*u; g.strokeStyle='#00b0ff'; g.stroke();
+  p.copas.forEach(k=>{ if(k.dc) aro(k.lat,k.lon,k.dc/2/mPx,'#fff',1.5*u); });
+  g.font='bold '+Math.round(21*u)+'px sans-serif'; g.textAlign='center'; g.textBaseline='middle';
+  p.copas.forEach((k,i)=>{ const [x,y]=aPx(k.lat,k.lon);
+    g.beginPath(); g.arc(x,y,17*u,0,2*Math.PI); g.fillStyle=copaCol(k); g.fill(); g.lineWidth=(k.corta?3.5:2)*u; g.strokeStyle=k.corta?'#ff1744':'#fff'; g.stroke();
+    g.fillStyle='#fff'; g.fillText(String(i+1),x,y+u); });
+  escalaYNorte(g,W,H,mPx,u);
+  return {url:cv.toDataURL('image/jpeg',.85), w:W, h:H};
+}
+$('cpKmz').onclick=()=>entregaCampo(kmzCopas(), nombreCampo('kmz','Copas_parcelas'), true);
+
+/* ---- Salidas: PDF, CSV y KMZ ---- */
+/* directo=true: se guarda en el dispositivo, en Descargas, sin pasar por «Compartir». En
+   iPhone y iPad el sitio para guardar es justo esa hoja («Guardar en Archivos»). */
+const ES_IOS=/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+async function entregaCampo(blob, nombre, directo){
+  if(navigator.canShare && (!directo || ES_IOS)){
     const f=new File([blob],nombre,{type:blob.type});
     if(navigator.canShare({files:[f]})){
       try{ await navigator.share({files:[f], title:nombre}); cpMsg('<span class="tag">listo</span> <b>'+escH(nombre)+'</b>'); return; }
@@ -3416,7 +3594,7 @@ async function entregaCampo(blob, nombre){
   setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   cpMsg('<span class="tag">guardado</span> <b>'+escH(nombre)+'</b> está en la carpeta de descargas.');
 }
-const nombreCampo=ext=>'Inventario_parcelas_'+(String(estado.monte||'').normalize('NFD').replace(/[̀-ͯ]/g,'')
+const nombreCampo=(ext,pre='Inventario_parcelas')=>pre+'_'+(String(estado.monte||'').normalize('NFD').replace(/[̀-ͯ]/g,'')
   .replace(/[^A-Za-z0-9]+/g,'_').replace(/^_+|_+$/g,'')||'campo')+'_'+new Date().toISOString().slice(0,10)+'.'+ext;
 $('cpCsv').onclick=()=>{
   const c=campo(), filas=[['parcela','radio_m','superficie_m2','latitud','longitud','precision_m','fecha','especie','cd_cm','pies','a_cortar','ab_m2','volumen_m3','plantas','marras','plantas_ha','marras_ha','densidad_total_ha','marras_pct']];
@@ -3431,8 +3609,10 @@ $('cpCsv').onclick=()=>{
   entregaCampo(new Blob(['﻿'+txt],{type:'text/csv'}), nombreCampo('csv'));
 };
 $('cpPdf').onclick=async()=>{
-  const r=calcCampo(); if(!r) return;
-  const btn=$('cpPdf'); btn.disabled=true; btn.textContent='⏳ Creando…';
+  /* La parcela en curso solo sale si está guardada: se ofrece guardarla */
+  if(contado(campo().act) && confirm('La parcela en curso no está guardada y no saldría en el PDF. ¿Guardarla ahora?')) guardaParcelaCampo();
+  const r=calcCampo(); if(!r){ cpMsg('Para crear el PDF hace falta al menos una parcela guardada.'); return; }
+  const btn=$('cpPdf'); btn.disabled=true; btn.textContent='Creando…';
   try{
     try{ await cargaJsPdf(); }
     catch(err){ cpMsg('<span class="tag err">sin conexión</span> Para crear el PDF la primera vez hace falta red (se descarga el generador).'); return; }
@@ -3466,6 +3646,7 @@ $('cpPdf').onclick=async()=>{
       ['FCC del rodal', r.fcc!=null?num(r.fcc,1)+' %':'sin dato'+(r.f==null?' (pies/ha de las parcelas tal cual)':'')],
       ['Parcelas medidas', CP_RADIOS.map(x=>[x,r.P.filter(p=>p.radio===x).length]).filter(o=>o[1]).map(o=>o[1]+' de '+radTxt(o[0])).join(', ')+' de radio (circulares) · '+num(r.A,0)+' m² muestreados'],
       ['Pies medidos', num(r.an.N,0)+(C?' · '+num(r.co.N,0)+' marcados para cortar':'')],
+      ...(r.cop?[['Copas contadas', num(r.cop.N,0)+' en '+r.cop.n+' parcela'+(r.cop.n===1?'':'s')+' · '+num(r.cop.ha,0)+' copas/ha · '+r.cop.con+' con clase diamétrica']]:[]),
       ['Factor de expansión', num(r.k,2)+' pies/ha por pie medido'+(r.f!=null?' (FCC '+num(r.f,3)+')':'')]],
       columnStyles:{0:{fontStyle:'bold', cellWidth:58, fillColor:[246,248,246]}}});
 
@@ -3514,9 +3695,26 @@ $('cpPdf').onclick=async()=>{
           num(v.N*kk,0),num(v.G*kk,2),num(v.V*kk,1)]; }),
       columnStyles:Object.assign(dcha(8),{2:{halign:'left'}})});
 
+    for(const [k,p] of r.P.entries()){
+      if(!(p.copas||[]).length || p.lat==null) continue;
+      btn.textContent='Plano '+(k+1)+'…';
+      const im=await imagenCopas(p), lado=85;
+      titulo('Copas de la parcela '+(k+1), im?lado+25:30);
+      if(im){ doc.addImage(im.url,'JPEG',M+(AN-lado)/2,y,lado,lado*im.h/im.w); y+=lado*im.h/im.w+4;
+        doc.setFont('helvetica','normal'); doc.setFontSize(7.8); doc.setTextColor(110,118,112);
+        doc.text('Ortofoto PNOA © IGN. En azul, la parcela de '+radTxt(p.radio)+' de radio. Cada número es una copa de la tabla; con borde rojo, a cortar.',M,y); y+=5;
+      }else parrafo('Plano no disponible: no se pudo descargar la ortofoto.',{tam:8.5,color:[140,60,50]});
+      tabla({head:[['Nº','Especie','Ø normal (cm)','Clase','Ø copa (m)','A cortar','Latitud','Longitud']],
+        body:p.copas.map((q,i)=>[String(i+1), q.esp!=null?CP_ESP[q.esp].nom:'—', q.d!=null?num(q.d,1):'—', q.cd!=null?CP_CL[q.cd].nom:'—',
+          q.dc?num(q.dc,1):'—', q.corta?'sí':'', num(q.lat,6), num(q.lon,6)]),
+        columnStyles:Object.assign(dcha(8),{1:{halign:'left'}})});
+      const sin=p.copas.length-copasCon(p.copas);
+      if(sin) parrafo(copasTxt(sin)+' sin clase diamétrica: no '+(sin===1?'entra':'entran')+' en pies/ha, área basimétrica ni volumen.',{tam:8.8,color:ROJO});
+    }
+
     titulo('Tarifas de cubicación',30);
     tabla({head:[['Especie','a','b','V (m³) a 20 cm','a 30 cm','a 40 cm','a 50 cm','a 60 cm']],
-      body:CP_ESP.map((e,s)=>{ const t=tarifa(s); return [e.nom, String(t.a), String(t.b)].concat([0,2,4,6,8].map(i=>num(volPie(s,i),3))); }),
+      body:CP_ESP.map((e,s)=>{ const t=tarifa(s); return [e.nom, String(t.a), String(t.b)].concat([2,4,6,8,10].map(i=>num(volPie(s,i),3))); }),
       columnStyles:dcha(8)});
     parrafo('Volumen con corteza por pie: V = a · d^b (d en cm). Área basimétrica con la marca de clase (pi/4 · d²). Ø medio cuadrático = raíz cuadrada de (suma de n·d² ÷ suma de n). '+
       'Pies/ha = pies medidos ÷ superficie de las parcelas'+(r.f!=null?' × FCC del rodal ÷ FCC dentro de las parcelas':'')+'. Pies/ha, AB y volumen por parcela, sin el factor de FCC.',
@@ -3525,11 +3723,11 @@ $('cpPdf').onclick=async()=>{
     const n=doc.getNumberOfPages();
     for(let i=1;i<=n;i++){ doc.setPage(i); doc.setFont('helvetica','normal'); doc.setFontSize(7.5); doc.setTextColor(140,148,142);
       doc.text('Inventario de arbolado · parcelas de campo · '+hoy,M,292); doc.text('Página '+i+' de '+n,210-M,292,{align:'right'}); }
-    await entregaCampo(doc.output('blob'), nombreCampo('pdf'));
+    await entregaCampo(doc.output('blob'), nombreCampo('pdf'), true);
   }catch(err){
     console.error(err); cpMsg('<span class="tag err">error</span> No se pudo crear el PDF: '+escH(err.message));
   }finally{
-    btn.disabled=!campo().parcelas.length; btn.textContent='📄 Resumen PDF';
+    btn.textContent='Guardar PDF'; pintaCampoBots();
   }
 };
 
@@ -3567,8 +3765,8 @@ function registraSW(){
 }
 function pintaRedApp(){
   const t={
-    listo:['ok','✅ <b>La app está guardada en el teléfono</b> y abre sin cobertura. Para tenerla a mano, en el menú del navegador: «Añadir a pantalla de inicio».'],
-    instalando:['ok','⏳ Guardando la app en el teléfono…'],
+    listo:['ok','<b>La app está guardada en el teléfono</b> y abre sin cobertura. Para tenerla a mano, en el menú del navegador: «Añadir a pantalla de inicio».'],
+    instalando:['ok','Guardando la app en el teléfono…'],
     falta:['mal','No se ha podido guardar la app: falta <b>sw.js</b> junto a index.html en el servidor. Sin él, la app no abre sin red.'],
     imposible:['mal','Esta copia no puede guardarse en el teléfono: hay que abrirla desde una dirección <b>https://</b> (por ejemplo GitHub Pages), no como archivo. Así no abrirá sin red.'],
     nada:['mal','—']
@@ -3617,9 +3815,9 @@ function pintaRedCapas(){
   $('redCapas').innerHTML=CAPAS.map((c,i)=>'<label><input type="checkbox" data-i="'+i+'"'+(sel.includes(i)?' checked':'')+'> '+c.nom+
       '<small>hasta zoom '+c.max+'</small></label>').join('')+
     '<label'+(nSc?'':' class="no"')+'><input type="checkbox" data-i="sigpac"'+(redCfg.sigpac&&nSc?' checked':'')+(nSc?'':' disabled')+'> Recintos SIGPAC'+
-      '<small>'+(nSc?'zoom 16 a 18':'enciéndelos en 🌾 SIGPAC')+'</small></label>'+
+      '<small>'+(nSc?'zoom 16 a 18':'enciéndelos en SIGPAC')+'</small></label>'+
     '<label'+(mfeCapa?'':' class="no"')+'><input type="checkbox" data-i="mfe"'+(redCfg.mfe!==false&&mfeCapa?' checked':'')+(mfeCapa?'':' disabled')+'> Mapa Forestal'+
-      '<small>'+(mfeCapa?'zoom '+MFE_ZMIN+' a '+MFE_ZMAX:'enciéndelo en 🗺 Capas superpuestas')+'</small></label>';
+      '<small>'+(mfeCapa?'zoom '+MFE_ZMIN+' a '+MFE_ZMAX:'enciéndelo en Capas superpuestas')+'</small></label>';
   $('redCapas').querySelectorAll('input').forEach(i=>i.onchange=()=>{
     if(i.dataset.i==='sigpac') redCfg.sigpac=i.checked;
     else if(i.dataset.i==='mfe') redCfg.mfe=i.checked;
@@ -3760,7 +3958,7 @@ $('redVaciar').onclick=async()=>{
    MB y el teléfono no lo aguanta), un lector mínimo de solo lectura recorre los árboles de
    páginas de SQLite leyendo el archivo a trozos de 4 MB, y cada tesela se copia a
    IndexedDB (base «inventario-mapas»). Así el mapa sigue ahí aunque se borre el archivo, y
-   se ve sin red, encima de la capa base, desde el menú del botón 🗺.
+   se ve sin red, encima de la capa base, desde el menú del botón «Capas».
    Los MBTiles vectoriales (PBF) y otras proyecciones no se pueden pintar: se avisa.
    ============================================================ */
 const IDB_MAPAS='inventario-mapas', CLAVE_OFF='inventario_capa_off_v1';
@@ -4302,7 +4500,7 @@ async function importaMapa(f){
     await cargaMapasOff();
     ponMapaOff(id, true);
     msg.innerHTML='<span class="tag">importado</span> <b>'+escH(nombre)+'</b> ('+tipo+'): '+num(n,0)+' teselas, '+num(bytes/1048576,1)+
-      ' MB, zoom '+zmin+' a '+zmax+'. Ya está encendido; cámbialo en el botón 🗺.';
+      ' MB, zoom '+zmin+' a '+zmax+'. Ya está encendido; cámbialo en el botón «Capas».';
   }catch(err){
     const e=err && err.message || String(err);
     msg.innerHTML='<span class="tag err">'+(e==='parado'?'parado':'no importado')+'</span> '+
@@ -4342,7 +4540,7 @@ async function importaMapsforge(f){
     await cargaMapasOff();
     ponMapaOff(id, true);
     msg.innerHTML='<span class="tag">importado</span> <b>'+escH(m.nombre)+'</b> (Mapsforge v'+l.version+', vectorial): '+
-      num(f.size/1048576,0)+' MB. Ya está encendido; cámbialo en el botón 🗺. Lo dibuja la app con su propio estilo.';
+      num(f.size/1048576,0)+' MB. Ya está encendido; cámbialo en el botón «Capas». Lo dibuja la app con su propio estilo.';
   }catch(err){
     msg.innerHTML='<span class="tag err">no importado</span> '+(err && err.name==='QuotaExceededError' ?
       'No queda espacio en el teléfono para este mapa.' : escH(f.name)+': '+escH(err && err.message || String(err))+'.');
@@ -4370,8 +4568,8 @@ async function borraMapaOff(id){
 function pintaOffLista(){
   $('offLista').innerHTML=mapasOff.length ? mapasOff.map(o=>'<div class="offMapa'+(o.id===offAct?' on':'')+'"><div><b>'+escH(o.nombre)+'</b>'+
       '<small>'+o.tipo+' · zoom '+o.zmin+'–'+o.zmax+' · '+(o.vector?'vectorial':num(o.n,0)+' teselas')+' · '+num(o.bytes/1048576,1)+' MB</small></div>'+
-      '<button class="arbBt'+(o.id===offAct?' on':'')+'" data-v="'+o.id+'">'+(o.id===offAct?'👁 Quitar':'👁 Ver')+'</button>'+
-      '<button class="arbBt" data-b="'+o.id+'" aria-label="Borrar el mapa">🗑</button></div>').join('')
+      '<button class="arbBt'+(o.id===offAct?' on':'')+'" data-v="'+o.id+'">'+(o.id===offAct?'Quitar':'Ver')+'</button>'+
+      '<button class="arbBt" data-b="'+o.id+'" aria-label="Borrar el mapa">Borrar</button></div>').join('')
     : '<div class="arbHint gris">No hay mapas importados.</div>';
   $('offLista').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>ponMapaOff(b.dataset.v===offAct ? null : b.dataset.v, true));
   $('offLista').querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>borraMapaOff(b.dataset.b));
@@ -4383,6 +4581,30 @@ $('offArchivo').onchange=async()=>{
   firma===MF_FIRMA ? importaMapsforge(f) : importaMapa(f);
 };
 $('offParar').onclick=()=>{ if(offImportando) offImportando.parar=true; };
+
+/* ---------- Paneles ----------
+   Un solo panel a la vez: al abrirse uno se cierran los demás. «conPanel» deja sitio a la
+   columna en horizontal, y el botón del panel abierto queda marcado. */
+const PANELES={menuCapa:'btnCapa', panelCampo:'btnCampo', panelArb:'btnArb', panelMas:'btnMas', panelRed:'btnMas', panelBus:'btnMas'};
+const abierto=id=>!$(id).classList.contains('oculto');
+let panelAct=null;
+function pintaPaneles(){
+  const ids=Object.keys(PANELES).filter(abierto), nuevo=ids.find(id=>id!==panelAct) || ids[0] || null;
+  ids.forEach(id=>{ if(id!==nuevo) $(id).classList.add('oculto'); });
+  panelAct=nuevo;
+  Object.values(PANELES).forEach(b=>$(b).setAttribute('aria-expanded', nuevo!=null && PANELES[nuevo]===b));
+  $('pantallaMapa').classList.toggle('conPanel', nuevo!=null);
+  pintaTira();
+}
+{ const mira=new MutationObserver(pintaPaneles);
+  Object.keys(PANELES).forEach(id=>mira.observe($(id),{attributes:true, attributeFilter:['class']})); }
+$('btnMas').onclick=()=>{
+  const hay=['panelMas','panelRed','panelBus'].some(abierto);
+  ['panelRed','panelBus'].forEach(id=>$(id).classList.add('oculto'));
+  $('panelMas').classList.toggle('oculto',hay);
+};
+$('masCerrar').onclick=()=>$('panelMas').classList.add('oculto');
+$('panelMas').addEventListener('click',ev=>{ const b=ev.target.closest('.op'); if(b && !b.hasAttribute('aria-pressed')) $('panelMas').classList.add('oculto'); });
 
 /* ---------- Arranque ---------- */
 $('monte').addEventListener('input', e=>{ estado.monte=e.target.value; guarda(); });
